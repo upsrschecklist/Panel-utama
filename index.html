@@ -104,7 +104,6 @@
             box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
         }
 
-        /* Opsi Tombol Pilihan Foto */
         .photo-options {
             display: flex;
             gap: 10px;
@@ -237,7 +236,7 @@
             max-width: 100%; 
             height: auto; 
             border-radius: 8px; 
-            margin-top: 12px; 
+            margin-top: 16px; 
             max-height: 200px; 
             object-fit: contain;
             border: 1px solid #e2e8f0;
@@ -248,17 +247,69 @@
             justify-content: space-between; 
             font-weight: 600; 
             border-bottom: 1.5px solid #f1f5f9; 
-            padding-bottom: 8px; 
-            margin-bottom: 10px; 
+            padding-bottom: 12px; 
+            margin-bottom: 12px; 
             color: var(--primary); 
             font-size: 14px;
         }
 
-        .history-body-grid {
+        .history-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .detail-row {
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .detail-group {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .group-title {
+            background: #f1f5f9;
+            padding: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .group-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            color: #475569;
+            grid-template-columns: 1fr 1fr 1fr;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .group-grid > div {
+            padding: 8px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .group-grid > div:last-child {
+            border-right: none;
+        }
+
+        .group-grid span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .group-grid strong {
+            font-size: 14px;
+            color: var(--text-main);
         }
 
         .kendala-text { 
@@ -266,7 +317,7 @@
             background: #fef2f2; 
             padding: 10px; 
             border-radius: 8px; 
-            margin-top: 10px; 
+            margin-top: 12px; 
             font-weight: 500; 
             border: 1px solid #fecaca;
         }
@@ -278,19 +329,35 @@
             padding: 20px;
         }
 
-        /* Area Cetak Print/PDF */
+        /* AREA CETAK PRINT/PDF YANG SUDAH DIRAPIKAN */
         #printArea { display: none; }
         @media print {
-            body { background: white; padding: 0; }
+            body { background: white; padding: 0; margin: 0; }
             .container { display: none; }
-            #printArea { display: block; }
-            #printArea table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 10px; }
-            #printArea th, #printArea td { border: 1px solid #000; padding: 6px; text-align: center; }
-            #printArea th { background-color: #f1f5f9; font-weight: bold; }
-            #printArea h2 { text-align: center; margin-bottom: 4px; font-size: 16px; }
-            #printArea h3 { text-align: center; margin: 0 0 2px 0; font-size: 12px; }
-            #printArea p { text-align: center; margin-top: 0; font-size: 11px; }
-            #printArea img { max-height: 50px; object-fit: cover; }
+            #printArea { display: block; width: 100%; }
+            #printArea h2 { text-align: center; margin-bottom: 4px; font-size: 16px; font-weight: bold; }
+            #printArea h3 { text-align: center; margin: 0 0 2px 0; font-size: 14px; color: #333; }
+            #printArea p { text-align: center; margin-top: 0; font-size: 12px; margin-bottom: 16px; }
+            
+            #printArea table { 
+                width: 100%; 
+                border-collapse: collapse; 
+                font-size: 10px; 
+            }
+            #printArea th, #printArea td { 
+                border: 1px solid #1e293b; 
+                padding: 6px 4px; 
+                text-align: center; 
+                vertical-align: middle;
+            }
+            #printArea th { 
+                background-color: #f1f5f9; 
+                font-weight: 700; 
+            }
+            #printArea thead tr:first-child th {
+                border-bottom: 2px solid #1e293b;
+            }
+            #printArea img { max-height: 35px; max-width: 50px; object-fit: contain; }
             @page { size: A4 landscape; margin: 10mm; }
         }
     </style>
@@ -381,16 +448,13 @@
             <textarea id="keterangan" rows="3" placeholder="Tuliskan temuan atau kendala jika ada..."></textarea>
         </div>
 
-        <!-- Input Bukti Foto dengan 2 Opsi -->
         <div class="form-group">
             <label>Bukti Foto (Opsional)</label>
             <div class="photo-options">
                 <button type="button" class="btn-photo-opt" onclick="triggerCamera()">📸 Ambil Foto Langsung</button>
                 <button type="button" class="btn-photo-opt" onclick="triggerGallery()">🖼️ Pilih di Galeri</button>
             </div>
-            <!-- Input file tersembunyi untuk kamera -->
             <input type="file" id="fotoKamera" accept="image/*" capture="environment" style="display: none;" onchange="handleFileSelect(this)">
-            <!-- Input file tersembunyi untuk galeri -->
             <input type="file" id="fotoGaleri" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
             
             <div class="file-info" id="fileInfoText">Belum ada foto yang dipilih.</div>
@@ -411,27 +475,33 @@
     </div>
 </div>
 
-<!-- Elemen Cetak Laporan -->
+<!-- FORMAT PDF TERBARU DENGAN HEADER DIKELOMPOKKAN -->
 <div id="printArea">
     <h3>RS HERMINA SOLO</h3>
     <h2>LAPORAN PEMERIKSAAN PANEL UTAMA</h2>
-    <p id="printSubtitle">Bulan: -</p>
+    <p id="printSubtitle">Periode: -</p>
     <table>
         <thead>
             <tr>
-                <th>Tgl & Jam</th>
-                <th>Suhu</th>
-                <th>Beban R (A)</th>
-                <th>Beban S (A)</th>
-                <th>Beban T (A)</th>
-                <th>N-R (V)</th>
-                <th>N-S (V)</th>
-                <th>N-T (V)</th>
-                <th>R-S (V)</th>
-                <th>S-T (V)</th>
-                <th>R-T (V)</th>
-                <th>Keterangan</th>
-                <th>Foto</th>
+                <th rowspan="2">Tanggal</th>
+                <th rowspan="2">Jam</th>
+                <th rowspan="2">Suhu<br>(°C)</th>
+                <th colspan="3">Beban Listrik (A)</th>
+                <th colspan="3">Tegangan 1 Fasa (V)</th>
+                <th colspan="3">Tegangan 3 Fasa (V)</th>
+                <th rowspan="2" style="width: 15%;">Keterangan</th>
+                <th rowspan="2" style="width: 6%;">Foto</th>
+            </tr>
+            <tr>
+                <th>R</th>
+                <th>S</th>
+                <th>T</th>
+                <th>N-R</th>
+                <th>N-S</th>
+                <th>N-T</th>
+                <th>R-S</th>
+                <th>S-T</th>
+                <th>R-T</th>
             </tr>
         </thead>
         <tbody id="printTableBody"></tbody>
@@ -531,24 +601,47 @@
 
         sortedData.forEach(item => {
             let infoKendala = item.keterangan ? `<div class="kendala-text">📝 <strong>Keterangan:</strong> ${item.keterangan}</div>` : '';
+            
             container.innerHTML += `
                 <div class="history-card">
                     <div class="history-header">
                         <span>📅 ${item.tanggal}</span>
                         <span>⏰ ${item.jam} WIB</span>
                     </div>
-                    <div class="history-body-grid">
-                        <div><strong>Suhu:</strong> ${item.suhuRuangan} °C</div>
-                        <div><strong>Beban R:</strong> ${item.bebanR} A</div>
-                        <div><strong>Beban S:</strong> ${item.bebanS} A</div>
-                        <div><strong>Beban T:</strong> ${item.bebanT} A</div>
-                        <div><strong>N-R:</strong> ${item.voltNR} V</div>
-                        <div><strong>N-S:</strong> ${item.voltNS} V</div>
-                        <div><strong>N-T:</strong> ${item.voltNT} V</div>
-                        <div><strong>R-S:</strong> ${item.voltRS} V</div>
-                        <div><strong>S-T:</strong> ${item.voltST} V</div>
-                        <div><strong>R-T:</strong> ${item.voltRT} V</div>
+                    
+                    <div class="history-details">
+                        <div class="detail-row">
+                            <strong>Suhu Ruangan/Panel:</strong> ${item.suhuRuangan} °C
+                        </div>
+                        
+                        <div class="detail-group">
+                            <div class="group-title">Beban Listrik (A)</div>
+                            <div class="group-grid">
+                                <div><span>R</span><strong>${item.bebanR}</strong></div>
+                                <div><span>S</span><strong>${item.bebanS}</strong></div>
+                                <div><span>T</span><strong>${item.bebanT}</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <div class="group-title">Tegangan 1 Fasa (V)</div>
+                            <div class="group-grid">
+                                <div><span>N-R</span><strong>${item.voltNR}</strong></div>
+                                <div><span>N-S</span><strong>${item.voltNS}</strong></div>
+                                <div><span>N-T</span><strong>${item.voltNT}</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <div class="group-title">Tegangan 3 Fasa (V)</div>
+                            <div class="group-grid">
+                                <div><span>R-S</span><strong>${item.voltRS}</strong></div>
+                                <div><span>S-T</span><strong>${item.voltST}</strong></div>
+                                <div><span>R-T</span><strong>${item.voltRT}</strong></div>
+                            </div>
+                        </div>
                     </div>
+
                     ${infoKendala}
                     ${item.foto ? `<img src="${item.foto}" alt="Bukti Foto">` : ''}
                 </div>
@@ -608,46 +701,82 @@
         });
     });
 
+    // FUNGSI PRINT PDF BARU (SEBULAN PENUH + KOSONGKAN JIKA TIDAK ADA)
     function printPDF() {
         const filterBulan = document.getElementById('filterBulan').value; 
         
         if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
         
-        const filteredData = globalData.filter(item => item.tanggal && item.tanggal.startsWith(filterBulan));
-        filteredData.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
-
-        if(filteredData.length === 0) return alert('Tidak ada data pengecekan pada bulan tersebut.');
-
         const [tahun, bulan] = filterBulan.split('-');
+        // Mengubah format angka bulan menjadi nama bulan (ex: Agustus 2026)
         const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
         document.getElementById('printSubtitle').innerText = `Periode: ${namaBulan}`;
 
         const tbody = document.getElementById('printTableBody');
         tbody.innerHTML = '';
 
-        filteredData.forEach(item => {
-            let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '-';
-            let kendalaTeks = item.keterangan ? item.keterangan : '-';
+        // Mendapatkan total hari dalam bulan yang dipilih (misal Agustus = 31 hari)
+        const daysInMonth = new Date(tahun, bulan, 0).getDate();
 
-            let row = `
-                <tr>
-                    <td>${item.tanggal}<br>${item.jam}</td>
-                    <td>${item.suhuRuangan}°C</td>
-                    <td>${item.bebanR}</td>
-                    <td>${item.bebanS}</td>
-                    <td>${item.bebanT}</td>
-                    <td>${item.voltNR}</td>
-                    <td>${item.voltNS}</td>
-                    <td>${item.voltNT}</td>
-                    <td>${item.voltRS}</td>
-                    <td>${item.voltST}</td>
-                    <td>${item.voltRT}</td>
-                    <td>${kendalaTeks}</td>
-                    <td>${imgTag}</td>
-                </tr>
-            `;
-            tbody.innerHTML += row;
-        });
+        // Looping pembuatan baris dari tanggal 1 sampai akhir bulan
+        for (let i = 1; i <= daysInMonth; i++) {
+            const dayStr = i.toString().padStart(2, '0');
+            const dateStr = `${tahun}-${bulan}-${dayStr}`; // Format: 2026-08-01
+            
+            // Cari apakah di tanggal ini ada data pengecekan di globalData
+            const dataForDay = globalData.filter(item => item.tanggal === dateStr);
+            
+            if (dataForDay.length > 0) {
+                // Jika di hari tersebut ada data (bisa jadi lebih dari 1 pengecekan, kita urutkan dari jam terkecil)
+                dataForDay.sort((a, b) => (a.jam || "00:00").localeCompare(b.jam || "00:00"));
+
+                dataForDay.forEach(item => {
+                    let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
+                    let kendalaTeks = item.keterangan ? item.keterangan : '';
+
+                    let row = `
+                        <tr>
+                            <td>${item.tanggal}</td>
+                            <td>${item.jam}</td>
+                            <td>${item.suhuRuangan}</td>
+                            <td>${item.bebanR}</td>
+                            <td>${item.bebanS}</td>
+                            <td>${item.bebanT}</td>
+                            <td>${item.voltNR}</td>
+                            <td>${item.voltNS}</td>
+                            <td>${item.voltNT}</td>
+                            <td>${item.voltRS}</td>
+                            <td>${item.voltST}</td>
+                            <td>${item.voltRT}</td>
+                            <td>${kendalaTeks}</td>
+                            <td>${imgTag}</td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            } else {
+                // JIKA BELUM ADA DATA, Buat baris dengan kolom dikosongkan (hanya isi tanggal)
+                let row = `
+                    <tr>
+                        <td>${dateStr}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            }
+        }
 
         window.print();
     }
