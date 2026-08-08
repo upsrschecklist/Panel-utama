@@ -232,6 +232,7 @@
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
         }
 
+        /* --- EDIT BAGIAN FOTO AGAR BISA DIKLIK --- */
         .history-card img { 
             max-width: 100%; 
             height: auto; 
@@ -240,6 +241,73 @@
             max-height: 200px; 
             object-fit: contain;
             border: 1px solid #e2e8f0;
+            cursor: pointer; /* Kursor berubah jadi jari saat diarahkan ke foto */
+            transition: opacity 0.3s;
+        }
+
+        .history-card img:hover {
+            opacity: 0.8; /* Efek hover saat foto disentuh */
+        }
+
+        /* --- CSS UNTUK MODAL (POPUP) GAMBAR --- */
+        .modal {
+            display: none; /* Sembunyikan modal secara default */
+            position: fixed; 
+            z-index: 9999; 
+            padding-top: 50px; 
+            left: 0; 
+            top: 0; 
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.9); /* Latar belakang hitam transparan */
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 8px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-download-img {
+            display: block;
+            width: 250px;
+            max-width: 80%;
+            margin: 20px auto;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-download-img:hover {
+            background: var(--primary-hover);
         }
 
         .history-header { 
@@ -334,6 +402,7 @@
         @media print {
             body { background: white; padding: 0; margin: 0; }
             .container { display: none; }
+            .modal { display: none !important; }
             #printArea { display: block; width: 100%; }
             #printArea h2 { text-align: center; margin-bottom: 4px; font-size: 16px; font-weight: bold; }
             #printArea h3 { text-align: center; margin: 0 0 2px 0; font-size: 14px; color: #333; }
@@ -508,6 +577,13 @@
     </table>
 </div>
 
+<!-- MODAL GAMBAR UNTUK PREVIEW DAN DOWNLOAD -->
+<div id="imageModal" class="modal">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="imgModalPreview">
+    <a id="btnDownloadImg" class="btn-download-img" download="Foto_Panel_Hermina.jpg">💾 Simpan Gambar</a>
+</div>
+
 <script>
     // ⬇️ MASUKKAN URL GOOGLE SCRIPT ANDA DI SINI ⬇️
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbzGi7uGf1WdhBE4X8lS2Q8kAOPN9JZm-xFGryZCFjdqAOBdVu2X-31MBileOMlqlaWi_Q/exec";
@@ -581,6 +657,34 @@
             });
     }
 
+    // --- FUNGSI UNTUK MEMBUKA DAN MENUTUP MODAL GAMBAR ---
+    function openModal(imgSrc, tanggal, jam) {
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("imgModalPreview");
+        const downloadBtn = document.getElementById("btnDownloadImg");
+        
+        modal.style.display = "block";
+        modalImg.src = imgSrc;
+        
+        // Atur link download agar sesuai dengan gambar yang diklik
+        downloadBtn.href = imgSrc;
+        // Opsional: Buat nama file spesifik berdasarkan tanggal dan jam
+        downloadBtn.download = `Foto_Panel_${tanggal}_${jam}.jpg`;
+    }
+
+    function closeModal() {
+        document.getElementById("imageModal").style.display = "none";
+    }
+
+    // Menutup modal jika user mengklik area hitam di luar gambar
+    window.onclick = function(event) {
+        const modal = document.getElementById("imageModal");
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+    // -----------------------------------------------------
+
     function renderHistory() {
         const container = document.getElementById('historyContainer');
         container.innerHTML = '';
@@ -602,6 +706,7 @@
         sortedData.forEach(item => {
             let infoKendala = item.keterangan ? `<div class="kendala-text">📝 <strong>Keterangan:</strong> ${item.keterangan}</div>` : '';
             
+            // --- EDIT SCRIPT RENDER FOTO: Tambahkan onclick="openModal(...)" ---
             container.innerHTML += `
                 <div class="history-card">
                     <div class="history-header">
@@ -643,7 +748,7 @@
                     </div>
 
                     ${infoKendala}
-                    ${item.foto ? `<img src="${item.foto}" alt="Bukti Foto">` : ''}
+                    ${item.foto ? `<img src="${item.foto}" alt="Bukti Foto" onclick="openModal('${item.foto}', '${item.tanggal}', '${item.jam}')" title="Klik untuk memperbesar / simpan">` : ''}
                 </div>
             `;
         });
