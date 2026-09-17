@@ -73,6 +73,38 @@
             border: 1px solid #bbf7d0;
         }
 
+        /* --- TAMBAHAN CSS UNTUK INDIKATOR STATUS HARI INI --- */
+        .status-hari-ini {
+            text-align: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: none; /* Sembunyikan sebelum data di-load */
+        }
+        .status-sudah {
+            background-color: #d1fae5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            display: block;
+        }
+        .status-belum {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            animation: pulse-red 2s infinite;
+            display: block;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        /* -------------------------------------------------- */
+
         .form-group { 
             margin-bottom: 20px; 
         }
@@ -241,17 +273,17 @@
             max-height: 200px; 
             object-fit: contain;
             border: 1px solid #e2e8f0;
-            cursor: pointer; /* Kursor berubah jadi jari saat diarahkan ke foto */
+            cursor: pointer; 
             transition: opacity 0.3s;
         }
 
         .history-card img:hover {
-            opacity: 0.8; /* Efek hover saat foto disentuh */
+            opacity: 0.8; 
         }
 
         /* --- CSS UNTUK MODAL (POPUP) GAMBAR --- */
         .modal {
-            display: none; /* Sembunyikan modal secara default */
+            display: none; 
             position: fixed; 
             z-index: 9999; 
             padding-top: 50px; 
@@ -260,7 +292,7 @@
             width: 100%; 
             height: 100%; 
             overflow: auto; 
-            background-color: rgba(0,0,0,0.9); /* Latar belakang hitam transparan */
+            background-color: rgba(0,0,0,0.9); 
         }
 
         .modal-content {
@@ -440,6 +472,10 @@
     </div>
     
     <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
+    
+    <!-- --- TAMBAHAN HTML INDIKATOR HARI INI --- -->
+    <div id="indikatorHariIni" class="status-hari-ini"></div>
+    <!-- ---------------------------------------- -->
     
     <form id="formPanel">
         <div class="row-group">
@@ -631,6 +667,27 @@
         reader.readAsDataURL(file);
     }
 
+    // --- TAMBAHAN FUNGSI UNTUK CEK STATUS HARI INI ---
+    function cekStatusHariIni() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const dateStr = `${yyyy}-${mm}-${dd}`;
+
+        const isCheckedToday = globalData.some(item => item.tanggal === dateStr);
+        const indikator = document.getElementById('indikatorHariIni');
+
+        if (isCheckedToday) {
+            indikator.className = 'status-hari-ini status-sudah';
+            indikator.innerHTML = '✅ <strong>MANTAP!</strong> Pengecekan hari ini SUDAH dilakukan.';
+        } else {
+            indikator.className = 'status-hari-ini status-belum';
+            indikator.innerHTML = '⚠️ <strong>PERHATIAN:</strong> Pengecekan hari ini BELUM dilakukan!';
+        }
+    }
+    // -------------------------------------------------
+
     function loadDataFromServer() {
         if(URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
             document.getElementById('statusInfo').innerText = "⚠️ URL Google Script Belum Dimasukkan!";
@@ -645,6 +702,7 @@
             .then(data => {
                 globalData = data;
                 renderHistory();
+                cekStatusHariIni(); // <-- Memanggil fungsi indikator di sini
                 document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
             })
             .catch(error => {
