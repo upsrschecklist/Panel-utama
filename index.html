@@ -17,6 +17,15 @@
             --border-color: #cbd5e1;
             --danger: #ef4444;
             --success: #10b981;
+            --warn-bg: #fef3c7;
+            --warn-text: #92400e;
+            --warn-border: #fcd34d;
+            --err-bg: #fee2e2;
+            --err-text: #991b1b;
+            --err-border: #fca5a5;
+            --ok-bg: #dcfce7;
+            --ok-text: #166534;
+            --ok-border: #86efac;
         }
 
         body { 
@@ -73,7 +82,6 @@
             border: 1px solid #bbf7d0;
         }
 
-        /* --- TAMBAHAN CSS UNTUK INDIKATOR STATUS HARI INI --- */
         .status-hari-ini {
             text-align: center;
             padding: 12px 16px;
@@ -83,7 +91,7 @@
             font-size: 14px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            display: none; /* Sembunyikan sebelum data di-load */
+            display: none;
         }
         .status-sudah {
             background-color: #d1fae5;
@@ -103,7 +111,6 @@
             70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
             100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
-        /* -------------------------------------------------- */
 
         .form-group { 
             margin-bottom: 20px; 
@@ -134,6 +141,47 @@
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+        }
+
+        input.field-warn, .group-grid > div.cell-warn {
+            background-color: var(--warn-bg) !important;
+            border-color: var(--warn-border) !important;
+            color: var(--warn-text) !important;
+        }
+        input.field-err, .group-grid > div.cell-err {
+            background-color: var(--err-bg) !important;
+            border-color: var(--err-border) !important;
+            color: var(--err-text) !important;
+        }
+        input.field-ok {
+            border-color: var(--ok-border);
+        }
+
+        .param-badge {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            display: none;
+        }
+        .param-badge.show {
+            display: block;
+        }
+        .badge-ok {
+            background: var(--ok-bg);
+            color: var(--ok-text);
+            border: 1px solid var(--ok-border);
+        }
+        .badge-warn {
+            background: var(--warn-bg);
+            color: var(--warn-text);
+            border: 1px solid var(--warn-border);
+        }
+        .badge-err {
+            background: var(--err-bg);
+            color: var(--err-text);
+            border: 1px solid var(--err-border);
         }
 
         .photo-options {
@@ -244,8 +292,217 @@
             text-align: center;
             font-size: 18px;
             margin-top: 36px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* --- KALENDER RIWAYAT --- */
+        .calendar-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .cal-top-header {
+            margin-bottom: 12px;
+        }
+
+        .cal-month-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cal-stats-line {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .cal-stats-line strong {
+            color: var(--text-main);
+        }
+
+        .cal-actions {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn-cal-action {
+            width: auto;
+            flex: 0 0 auto;
+            margin-top: 0;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-cal-action:hover {
+            background: #f1f5f9;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-cal-action.active-all {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .cal-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .legend-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        .legend-dot.done {
+            background: #10b981;
+        }
+
+        .legend-box {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            display: inline-block;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .legend-box.missed {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .cal-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .cal-day-empty {
+            min-height: 46px;
+            border-radius: 10px;
+            background: transparent;
+        }
+
+        .cal-day-btn {
+            width: 100%;
+            margin-top: 0;
+            padding: 6px 2px;
+            min-height: 46px;
+            border-radius: 10px;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cal-day-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .cal-day-btn.day-done {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+        }
+
+        .cal-day-btn.day-missed {
+            background: #fef2f2;
+            border-color: #fca5a5;
+            color: #991b1b;
+        }
+
+        .cal-day-btn.day-today {
+            box-shadow: 0 0 0 2px var(--primary);
+            font-weight: 700;
+        }
+
+        .cal-day-btn.day-selected {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+        }
+
+        .cal-day-num {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .cal-day-sub {
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .cal-selected-banner {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .history-card { 
@@ -259,12 +516,16 @@
             transition: transform 0.2s;
         }
 
+        .history-card.card-alert {
+            border-color: #fca5a5;
+            background: #fffafa;
+        }
+
         .history-card:hover {
             border-color: #cbd5e1;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
         }
 
-        /* --- EDIT BAGIAN FOTO AGAR BISA DIKLIK --- */
         .history-card img { 
             max-width: 100%; 
             height: auto; 
@@ -281,7 +542,6 @@
             opacity: 0.8; 
         }
 
-        /* --- CSS UNTUK MODAL (POPUP) GAMBAR --- */
         .modal {
             display: none; 
             position: fixed; 
@@ -365,6 +625,23 @@
             border-radius: 8px;
             border: 1px solid #e2e8f0;
             color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .detail-row.row-warn {
+            background: var(--warn-bg);
+            border-color: var(--warn-border);
+            color: var(--warn-text);
+        }
+
+        .detail-row.row-err {
+            background: var(--err-bg);
+            border-color: var(--err-border);
+            color: var(--err-text);
         }
 
         .detail-group {
@@ -375,12 +652,24 @@
 
         .group-title {
             background: #f1f5f9;
-            padding: 6px;
+            padding: 6px 10px;
             font-size: 12px;
             font-weight: 700;
             color: var(--primary);
             text-align: center;
             border-bottom: 1px solid #e2e8f0;
+        }
+
+        .group-title.title-warn {
+            background: var(--warn-bg);
+            color: var(--warn-text);
+            border-bottom-color: var(--warn-border);
+        }
+
+        .group-title.title-err {
+            background: var(--err-bg);
+            color: var(--err-text);
+            border-bottom-color: var(--err-border);
         }
 
         .group-grid {
@@ -412,6 +701,33 @@
             color: var(--text-main);
         }
 
+        .anomaly-box {
+            color: var(--err-text);
+            background: var(--err-bg);
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-weight: 600;
+            border: 1px solid var(--err-border);
+            font-size: 12px;
+        }
+
+        .anomaly-box.warn-only {
+            color: var(--warn-text);
+            background: var(--warn-bg);
+            border-color: var(--warn-border);
+        }
+
+        .suggestion-box {
+            color: #0f172a;
+            background: #f0f9ff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid #bae6fd;
+            font-size: 12px;
+        }
+
         .kendala-text { 
             color: #991b1b; 
             background: #fef2f2; 
@@ -429,25 +745,25 @@
             padding: 20px;
         }
 
-        /* AREA CETAK PRINT/PDF YANG SUDAH DIRAPIKAN */
+        /* --- AREA CETAK PRINT / PDF --- */
         #printArea { display: none; }
         @media print {
-            body { background: white; padding: 0; margin: 0; }
+            body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .container { display: none; }
             .modal { display: none !important; }
-            #printArea { display: block; width: 100%; }
-            #printArea h2 { text-align: center; margin-bottom: 4px; font-size: 16px; font-weight: bold; }
-            #printArea h3 { text-align: center; margin: 0 0 2px 0; font-size: 14px; color: #333; }
-            #printArea p { text-align: center; margin-top: 0; font-size: 12px; margin-bottom: 16px; }
+            #printArea { display: block; width: 100%; color: #0f172a; }
+            #printArea h2 { text-align: center; margin-bottom: 3px; font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+            #printArea h3 { text-align: center; margin: 0 0 2px 0; font-size: 13px; color: #0f766e; text-transform: uppercase; letter-spacing: 1px; }
+            #printArea p.print-subtitle { text-align: center; margin-top: 0; font-size: 11.5px; margin-bottom: 12px; font-weight: 600; color: #334155; }
             
             #printArea table { 
                 width: 100%; 
                 border-collapse: collapse; 
-                font-size: 10px; 
+                font-size: 9px; 
             }
             #printArea th, #printArea td { 
                 border: 1px solid #1e293b; 
-                padding: 6px 4px; 
+                padding: 5px 4px; 
                 text-align: center; 
                 vertical-align: middle;
             }
@@ -458,7 +774,131 @@
             #printArea thead tr:first-child th {
                 border-bottom: 2px solid #1e293b;
             }
+
+            /* --- PERBEDAAN WARNA TEGANGAN 1 FASA & 3 FASA --- */
+            #printArea th.col-v1-hdr {
+                background-color: #d1fae5;
+                color: #065f46;
+            }
+            #printArea th.col-v1-sub {
+                background-color: #ecfdf5;
+                color: #047857;
+            }
+            #printArea td.col-v1 {
+                background-color: #f7fdfb;
+            }
+
+            #printArea th.col-v3-hdr {
+                background-color: #ede9fe;
+                color: #5b21b6;
+            }
+            #printArea th.col-v3-sub {
+                background-color: #f5f3ff;
+                color: #6d28d9;
+            }
+            #printArea td.col-v3 {
+                background-color: #faf9ff;
+            }
+
+            #printArea td.td-left {
+                text-align: left;
+            }
+            #printArea td.pdf-warn {
+                background-color: #fef3c7 !important;
+                color: #92400e !important;
+                font-weight: 600;
+            }
+            #printArea td.pdf-err {
+                background-color: #fee2e2 !important;
+                color: #991b1b !important;
+                font-weight: 700;
+            }
+            .pdf-saran {
+                display: block;
+                margin-top: 3px;
+                color: #0f172a;
+                font-weight: 500;
+                font-size: 8.5px;
+            }
             #printArea img { max-height: 35px; max-width: 50px; object-fit: contain; }
+
+            .print-footer-notes {
+                margin-top: 14px;
+                border: 1px solid #cbd5e1;
+                border-left: 4px solid #0f766e;
+                border-radius: 6px;
+                background-color: #f8fafc;
+                padding: 10px 14px;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .print-footer-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #e2e8f0;
+                padding-bottom: 6px;
+                margin-bottom: 8px;
+                font-size: 10px;
+                font-weight: 700;
+                color: #0f172a;
+            }
+            .print-legend-pills {
+                display: flex;
+                gap: 8px;
+                font-size: 8.5px;
+                font-weight: 600;
+                flex-wrap: wrap;
+            }
+            .pill-v1 {
+                background: #d1fae5;
+                color: #065f46;
+                border: 1px solid #6ee7b7;
+                padding: 1px 7px;
+                border-radius: 999px;
+            }
+            .pill-v3 {
+                background: #ede9fe;
+                color: #5b21b6;
+                border: 1px solid #c4b5fd;
+                padding: 1px 7px;
+                border-radius: 999px;
+            }
+            .pill-warn {
+                background: #fef3c7;
+                color: #92400e;
+                border: 1px solid #fcd34d;
+                padding: 1px 7px;
+                border-radius: 999px;
+            }
+            .pill-err {
+                background: #fee2e2;
+                color: #991b1b;
+                border: 1px solid #fca5a5;
+                padding: 1px 7px;
+                border-radius: 999px;
+            }
+            .print-param-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 7px 14px;
+                font-size: 9px;
+                line-height: 1.45;
+                color: #334155;
+            }
+            .print-param-item {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 5px;
+                padding: 6px 9px;
+            }
+            .print-param-item .param-label {
+                font-weight: 700;
+                color: #0f172a;
+                display: block;
+                margin-bottom: 2px;
+            }
+
             @page { size: A4 landscape; margin: 10mm; }
         }
     </style>
@@ -473,9 +913,7 @@
     
     <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
     
-    <!-- --- TAMBAHAN HTML INDIKATOR HARI INI --- -->
     <div id="indikatorHariIni" class="status-hari-ini"></div>
-    <!-- ---------------------------------------- -->
     
     <form id="formPanel">
         <div class="row-group">
@@ -491,7 +929,8 @@
 
         <div class="form-group">
             <label>Suhu Ruangan / Panel (°C)</label>
-            <input type="number" step="0.1" id="suhuRuangan" placeholder="Contoh: 28.5" required>
+            <input type="number" step="0.1" id="suhuRuangan" placeholder="Contoh: 28.5" required oninput="evaluateFormValidation()">
+            <div id="badgeSuhu" class="param-badge"></div>
         </div>
 
         <fieldset>
@@ -517,17 +956,18 @@
             <div class="row-group">
                 <div class="form-group">
                     <label>N - R</label>
-                    <input type="number" step="0.1" id="voltNR" placeholder="220" required>
+                    <input type="number" step="0.1" id="voltNR" placeholder="220" required oninput="evaluateFormValidation()">
                 </div>
                 <div class="form-group">
                     <label>N - S</label>
-                    <input type="number" step="0.1" id="voltNS" placeholder="220" required>
+                    <input type="number" step="0.1" id="voltNS" placeholder="220" required oninput="evaluateFormValidation()">
                 </div>
                 <div class="form-group">
                     <label>N - T</label>
-                    <input type="number" step="0.1" id="voltNT" placeholder="220" required>
+                    <input type="number" step="0.1" id="voltNT" placeholder="220" required oninput="evaluateFormValidation()">
                 </div>
             </div>
+            <div id="badgeVolt1" class="param-badge"></div>
         </fieldset>
 
         <fieldset>
@@ -535,17 +975,18 @@
             <div class="row-group">
                 <div class="form-group">
                     <label>R - S</label>
-                    <input type="number" step="0.1" id="voltRS" placeholder="380" required>
+                    <input type="number" step="0.1" id="voltRS" placeholder="380" required oninput="evaluateFormValidation()">
                 </div>
                 <div class="form-group">
                     <label>S - T</label>
-                    <input type="number" step="0.1" id="voltST" placeholder="380" required>
+                    <input type="number" step="0.1" id="voltST" placeholder="380" required oninput="evaluateFormValidation()">
                 </div>
                 <div class="form-group">
                     <label>R - T</label>
-                    <input type="number" step="0.1" id="voltRT" placeholder="380" required>
+                    <input type="number" step="0.1" id="voltRT" placeholder="380" required oninput="evaluateFormValidation()">
                 </div>
             </div>
+            <div id="badgeVolt3" class="param-badge"></div>
         </fieldset>
 
         <div class="form-group">
@@ -570,21 +1011,56 @@
 
     <div class="action-box">
         <label>Pilih Bulan Laporan & Riwayat</label>
-        <input type="month" id="filterBulan" onchange="renderHistory()">
+        <input type="month" id="filterBulan" onchange="onMonthChange()">
         <button class="btn-pdf" onclick="printPDF()">🖨️ Cetak / Simpan PDF</button>
     </div>
     
-    <h3 class="section-title">Riwayat Pengecekan Panel</h3>
+    <h3 class="section-title">KALENDER & RIWAYAT PENGECEKAN PANEL</h3>
+
+    <div class="calendar-card" id="calendarCard">
+        <div class="cal-top-header">
+            <div class="cal-month-title" id="calMonthTitle">📅 Kalender Pengecekan — -</div>
+            <div class="cal-stats-line" id="calStatsLine">Sudah dicek: 0 hr • Kelewat: 0 hr • Total: 0 hr</div>
+        </div>
+
+        <div class="cal-actions">
+            <button type="button" class="btn-cal-action" onclick="goToToday()">📍 Hari Ini</button>
+            <button type="button" class="btn-cal-action" id="btnShowAll" onclick="showAllInMonth()">🗓️ Tampilkan Semua</button>
+        </div>
+
+        <div class="cal-legend">
+            <span class="legend-item"><span class="legend-dot done"></span> Sudah Dicek</span>
+            <span class="legend-item"><span class="legend-box missed"></span> Kelewat Belum Dicek</span>
+            <span class="legend-item"><span class="legend-box"></span> Belum Berjalan</span>
+        </div>
+
+        <div class="cal-weekdays">
+            <div>MIN</div>
+            <div>SEN</div>
+            <div>SEL</div>
+            <div>RAB</div>
+            <div>KAM</div>
+            <div>JUM</div>
+            <div>SAB</div>
+        </div>
+
+        <div class="cal-grid" id="calGrid"></div>
+
+        <div class="cal-selected-banner" id="calSelectedBanner">
+            📌 Riwayat tanggal: -
+        </div>
+    </div>
+
     <div id="historyContainer">
         <p class="loading-text">Sedang memuat data riwayat...</p>
     </div>
 </div>
 
-<!-- FORMAT PDF TERBARU DENGAN HEADER DIKELOMPOKKAN -->
 <div id="printArea">
     <h3>RS HERMINA SOLO</h3>
     <h2>LAPORAN PEMERIKSAAN PANEL UTAMA</h2>
-    <p id="printSubtitle">Periode: -</p>
+    <p class="print-subtitle" id="printSubtitle">Periode: -</p>
+
     <table>
         <thead>
             <tr>
@@ -592,28 +1068,54 @@
                 <th rowspan="2">Jam</th>
                 <th rowspan="2">Suhu<br>(°C)</th>
                 <th colspan="3">Beban Listrik (A)</th>
-                <th colspan="3">Tegangan 1 Fasa (V)</th>
-                <th colspan="3">Tegangan 3 Fasa (V)</th>
-                <th rowspan="2" style="width: 15%;">Keterangan</th>
+                <th colspan="3" class="col-v1-hdr">Tegangan 1 Fasa (V)</th>
+                <th colspan="3" class="col-v3-hdr">Tegangan 3 Fasa (V)</th>
+                <th rowspan="2" style="width: 22%;">Keterangan</th>
                 <th rowspan="2" style="width: 6%;">Foto</th>
             </tr>
             <tr>
                 <th>R</th>
                 <th>S</th>
                 <th>T</th>
-                <th>N-R</th>
-                <th>N-S</th>
-                <th>N-T</th>
-                <th>R-S</th>
-                <th>S-T</th>
-                <th>R-T</th>
+                <th class="col-v1-sub">N-R</th>
+                <th class="col-v1-sub">N-S</th>
+                <th class="col-v1-sub">N-T</th>
+                <th class="col-v3-sub">R-S</th>
+                <th class="col-v3-sub">S-T</th>
+                <th class="col-v3-sub">R-T</th>
             </tr>
         </thead>
         <tbody id="printTableBody"></tbody>
     </table>
+
+    <div class="print-footer-notes">
+        <div class="print-footer-header">
+            <span>PARAMETER ACUAN (PUIL 2020 / SNI 0225:2020 &amp; SISTEM 50 Hz)</span>
+            <div class="print-legend-pills">
+                <span class="pill-v1">1 Fasa (220V)</span>
+                <span class="pill-v3">3 Fasa (380V)</span>
+                <span class="pill-warn">Peringatan</span>
+                <span class="pill-err">Melebihi Batas</span>
+            </div>
+        </div>
+
+        <div class="print-param-grid">
+            <div class="print-param-item">
+                <span class="param-label">1. Suhu Ruangan / Panel (&deg;C)</span>
+                Normal: &le; 35&deg;C &bull; Peringatan: &gt; 35&deg;C s.d. 40&deg;C &bull; Bahaya / Overheat: &gt; 40&deg;C (proteksi efek termal PUIL).
+            </div>
+            <div class="print-param-item">
+                <span class="param-label">2. Tegangan 1 Fasa — N-R, N-S, N-T (Nominal 220 V)</span>
+                Acuan PUIL 2020 (+5% / &minus;10%): <strong>198 V &ndash; 231 V</strong> (zona pantau ketat di luar 209–231 V atau selisih antar-fasa &gt; 5%).
+            </div>
+            <div class="print-param-item">
+                <span class="param-label">3. Tegangan 3 Fasa — R-S, S-T, R-T (Nominal 380 V)</span>
+                Acuan PUIL 2020 (+5% / &minus;10%): <strong>342 V &ndash; 399 V</strong> (zona pantau ketat di luar 361–399 V atau selisih antar-fasa &gt; 5%).
+            </div>
+        </div>
+    </div>
 </div>
 
-<!-- MODAL GAMBAR UNTUK PREVIEW DAN DOWNLOAD -->
 <div id="imageModal" class="modal">
     <span class="close-modal" onclick="closeModal()">&times;</span>
     <img class="modal-content" id="imgModalPreview">
@@ -621,17 +1123,385 @@
 </div>
 
 <script>
-    // ⬇️ MASUKKAN URL GOOGLE SCRIPT ANDA DI SINI ⬇️
-    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbzGi7uGf1WdhBE4X8lS2Q8kAOPN9JZm-xFGryZCFjdqAOBdVu2X-31MBileOMlqlaWi_Q/exec";
-    // --------------------------------------------------
+    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbx1euOzM6w8t6hiweHgP10X-RCbiG4Mv4L13n_iqQOXNUHrI8n6DuLzH3RRHZ_6_RsP/exec";
 
     let globalData = [];
     let selectedFile = null;
 
-    document.getElementById('tanggal').valueAsDate = new Date();
     const now = new Date();
+    const todayStr = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0') + '-' + now.getDate().toString().padStart(2, '0');
+    const currentMonthStr = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
+
+    let selectedDateFilter = todayStr;
+
+    document.getElementById('tanggal').valueAsDate = now;
     document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-    document.getElementById('filterBulan').value = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
+    document.getElementById('filterBulan').value = currentMonthStr;
+
+    function formatIndonesianDateLabel(dateStr) {
+        if (!dateStr) return '-';
+        const parts = dateStr.split('-').map(Number);
+        if (parts.length !== 3) return dateStr;
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        const formatted = d.toLocaleDateString('id-ID', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+        return dateStr === todayStr ? `${formatted} (Hari Ini)` : formatted;
+    }
+
+    function onMonthChange() {
+        const monthStr = document.getElementById('filterBulan').value;
+        if (!monthStr) {
+            selectedDateFilter = null;
+        } else if (monthStr === currentMonthStr) {
+            selectedDateFilter = todayStr;
+        } else {
+            selectedDateFilter = null;
+        }
+        renderHistory();
+    }
+
+    function selectCalendarDay(dateStr) {
+        if (selectedDateFilter === dateStr) {
+            selectedDateFilter = null;
+        } else {
+            selectedDateFilter = dateStr;
+        }
+        renderHistory();
+    }
+
+    function goToToday() {
+        const tNow = new Date();
+        const tMonth = tNow.getFullYear() + '-' + (tNow.getMonth() + 1).toString().padStart(2, '0');
+        const tDate = tMonth + '-' + tNow.getDate().toString().padStart(2, '0');
+        document.getElementById('filterBulan').value = tMonth;
+        selectedDateFilter = tDate;
+        renderHistory();
+    }
+
+    function showAllInMonth() {
+        selectedDateFilter = null;
+        renderHistory();
+    }
+
+    function renderCalendar(monthStr, monthRecords) {
+        const titleEl = document.getElementById('calMonthTitle');
+        const statsEl = document.getElementById('calStatsLine');
+        const gridEl = document.getElementById('calGrid');
+        const bannerEl = document.getElementById('calSelectedBanner');
+        const btnAllEl = document.getElementById('btnShowAll');
+
+        if (!monthStr) {
+            titleEl.innerText = '📅 Kalender Pengecekan — -';
+            statsEl.innerText = 'Sudah dicek: 0 hr • Kelewat: 0 hr • Total: 0 hr';
+            gridEl.innerHTML = '';
+            bannerEl.innerText = '📌 Riwayat tanggal: Pilih bulan terlebih dahulu';
+            return;
+        }
+
+        const [tahun, bulan] = monthStr.split('-').map(Number);
+        const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+        const daysInMonth = new Date(tahun, bulan, 0).getDate();
+        const firstDayOfWeek = new Date(tahun, bulan - 1, 1).getDay(); // 0 = MIN
+
+        const countByDate = {};
+        monthRecords.forEach(item => {
+            if (!item.tanggal) return;
+            countByDate[item.tanggal] = (countByDate[item.tanggal] || 0) + 1;
+        });
+
+        let checkedDays = 0;
+        let missedDays = 0;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dd = day.toString().padStart(2, '0');
+            const mm = bulan.toString().padStart(2, '0');
+            const dStr = `${tahun}-${mm}-${dd}`;
+            const hasCheck = (countByDate[dStr] || 0) > 0;
+
+            if (hasCheck) {
+                checkedDays++;
+            } else if (monthStr < currentMonthStr || (monthStr === currentMonthStr && dStr < todayStr)) {
+                missedDays++;
+            }
+        }
+
+        titleEl.innerText = `📅 Kalender Pengecekan — ${namaBulan}`;
+        statsEl.innerHTML = `Sudah dicek: <strong>${checkedDays} hr</strong> • Kelewat: <strong>${missedDays} hr</strong> • Total: <strong>${daysInMonth} hr</strong>`;
+
+        btnAllEl.classList.toggle('active-all', selectedDateFilter === null);
+
+        let html = '';
+        for (let i = 0; i < firstDayOfWeek; i++) {
+            html += `<div class="cal-day-empty"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dd = day.toString().padStart(2, '0');
+            const mm = bulan.toString().padStart(2, '0');
+            const dStr = `${tahun}-${mm}-${dd}`;
+            const recCount = countByDate[dStr] || 0;
+            const isDone = recCount > 0;
+            const isMissed = !isDone && (monthStr < currentMonthStr || (monthStr === currentMonthStr && dStr < todayStr));
+            const isToday = dStr === todayStr;
+            const isSelected = selectedDateFilter === dStr;
+
+            let statusClass = '';
+            let subSymbol = '•';
+            if (isDone) {
+                statusClass = 'day-done';
+                subSymbol = recCount > 1 ? `✓ ${recCount}x` : '✓';
+            } else if (isMissed) {
+                statusClass = 'day-missed';
+                subSymbol = '!';
+            }
+
+            const classes = [
+                'cal-day-btn',
+                statusClass,
+                isToday ? 'day-today' : '',
+                isSelected ? 'day-selected' : ''
+            ].filter(Boolean).join(' ');
+
+            html += `
+                <button type="button" class="${classes}" onclick="selectCalendarDay('${dStr}')" title="${dStr}">
+                    <span class="cal-day-num">${day}</span>
+                    <span class="cal-day-sub">${subSymbol}</span>
+                </button>
+            `;
+        }
+
+        gridEl.innerHTML = html;
+
+        if (selectedDateFilter && selectedDateFilter.startsWith(monthStr)) {
+            const selCount = countByDate[selectedDateFilter] || 0;
+            bannerEl.innerHTML = `📌 Riwayat tanggal: <strong>${formatIndonesianDateLabel(selectedDateFilter)}</strong> • <strong>${selCount}</strong> catatan`;
+        } else {
+            bannerEl.innerHTML = `📌 Menampilkan seluruh riwayat bulan <strong>${namaBulan}</strong> • <strong>${monthRecords.length}</strong> catatan`;
+        }
+    }
+
+    function calcImbalancePercent(a, b, c) {
+        const nums = [a, b, c].map(Number).filter(n => !isNaN(n));
+        if (nums.length < 3) return null;
+        const avg = (nums[0] + nums[1] + nums[2]) / 3;
+        if (avg <= 0) return 0;
+        const maxVal = Math.max(...nums);
+        const minVal = Math.min(...nums);
+        return ((maxVal - minVal) / avg) * 100;
+    }
+
+    function analyzeReading(item) {
+        const temp = parseFloat(item.suhuRuangan);
+        const nr = parseFloat(item.voltNR);
+        const ns = parseFloat(item.voltNS);
+        const nt = parseFloat(item.voltNT);
+        const rs = parseFloat(item.voltRS);
+        const st = parseFloat(item.voltST);
+        const rt = parseFloat(item.voltRT);
+
+        let tempStatus = 'ok';
+        let tempMsg = '';
+        if (!isNaN(temp)) {
+            if (temp > 40) {
+                tempStatus = 'err';
+                tempMsg = `Suhu tinggi (${temp} °C > 40 °C) - Risiko overheat panel (PUIL)`;
+            } else if (temp > 35) {
+                tempStatus = 'warn';
+                tempMsg = `Suhu hangat (${temp} °C > 35 °C) - Pantau efek termal panel (PUIL)`;
+            }
+        }
+
+        let volt1Status = 'ok';
+        let volt1Msg = '';
+        let v1CellStatus = { nr: 'ok', ns: 'ok', nt: 'ok' };
+        const v1Vals = [
+            { key: 'nr', label: 'N-R', val: nr },
+            { key: 'ns', label: 'N-S', val: ns },
+            { key: 'nt', label: 'N-T', val: nt }
+        ];
+        if (v1Vals.every(v => !isNaN(v.val))) {
+            const imb1 = calcImbalancePercent(nr, ns, nt);
+            v1Vals.forEach(v => {
+                if (v.val < 198 || v.val > 231) {
+                    v1CellStatus[v.key] = 'err';
+                    volt1Status = 'err';
+                } else if (v.val < 209) {
+                    v1CellStatus[v.key] = 'warn';
+                    if (volt1Status !== 'err') volt1Status = 'warn';
+                }
+            });
+
+            const outErr1 = v1Vals.filter(v => v.val < 198 || v.val > 231);
+            const outWarn1 = v1Vals.filter(v => v.val >= 198 && v.val < 209);
+
+            if (outErr1.length > 0) {
+                volt1Msg += `Tegangan 1 fasa di luar batas PUIL 220V [198–231V] (${outErr1.map(v => `${v.label}: ${v.val}V`).join(', ')})`;
+            }
+            if (outWarn1.length > 0) {
+                volt1Msg += `${volt1Msg ? ' • ' : ''}Tegangan 1 fasa di bawah 209V (${outWarn1.map(v => `${v.label}: ${v.val}V`).join(', ')})`;
+            }
+            if (imb1 !== null && imb1 > 5) {
+                if (volt1Status === 'ok') volt1Status = 'warn';
+                volt1Msg += `${volt1Msg ? ' • ' : ''}Selisih 1 fasa ${imb1.toFixed(1)}% (> 5%)`;
+            }
+        }
+
+        let volt3Status = 'ok';
+        let volt3Msg = '';
+        let v3CellStatus = { rs: 'ok', st: 'ok', rt: 'ok' };
+        const v3Vals = [
+            { key: 'rs', label: 'R-S', val: rs },
+            { key: 'st', label: 'S-T', val: st },
+            { key: 'rt', label: 'R-T', val: rt }
+        ];
+        if (v3Vals.every(v => !isNaN(v.val))) {
+            const imb3 = calcImbalancePercent(rs, st, rt);
+            v3Vals.forEach(v => {
+                if (v.val < 342 || v.val > 399) {
+                    v3CellStatus[v.key] = 'err';
+                    volt3Status = 'err';
+                } else if (v.val < 361) {
+                    v3CellStatus[v.key] = 'warn';
+                    if (volt3Status !== 'err') volt3Status = 'warn';
+                }
+            });
+
+            const outErr3 = v3Vals.filter(v => v.val < 342 || v.val > 399);
+            const outWarn3 = v3Vals.filter(v => v.val >= 342 && v.val < 361);
+
+            if (outErr3.length > 0) {
+                volt3Msg += `Tegangan 3 fasa di luar batas PUIL 380V [342–399V] (${outErr3.map(v => `${v.label}: ${v.val}V`).join(', ')})`;
+            }
+            if (outWarn3.length > 0) {
+                volt3Msg += `${volt3Msg ? ' • ' : ''}Tegangan 3 fasa di bawah 361V (${outWarn3.map(v => `${v.label}: ${v.val}V`).join(', ')})`;
+            }
+            if (imb3 !== null && imb3 > 5) {
+                if (volt3Status === 'ok') volt3Status = 'warn';
+                volt3Msg += `${volt3Msg ? ' • ' : ''}Selisih 3 fasa ${imb3.toFixed(1)}% (> 5%)`;
+            }
+        }
+
+        const issues = [];
+        const suggestions = [];
+
+        if (tempMsg) {
+            issues.push({ level: tempStatus, text: tempMsg });
+            if (tempStatus === 'err') {
+                suggestions.push('Segera cek sistem pendingin/exhaust ruang panel, bersihkan kisi ventilasi, dan periksa kekencangan terminasi kabel/busbar sesuai PUIL.');
+            } else {
+                suggestions.push('Cek sirkulasi/AC ruang panel, bersihkan debu pada panel, dan pantau suhu terminasi/penghantar secara berkala.');
+            }
+        }
+
+        if (volt1Msg) {
+            issues.push({ level: volt1Status, text: volt1Msg });
+            suggestions.push('Periksa koneksi netral (N) dan fasa terkait, cek tegangan keluaran panel/trafo 220V menurut PUIL 2020, serta pantau stabilitas suplai.');
+        }
+
+        if (volt3Msg) {
+            issues.push({ level: volt3Status, text: volt3Msg });
+            suggestions.push('Periksa suplai tegangan 3 fasa (380V) menurut PUIL 2020, pastikan tidak ada fasa drop/koneksi longgar, dan ukur ulang pada terminal masuk.');
+        }
+
+        const manualNote = item.keterangan && String(item.keterangan).trim() !== '' ? String(item.keterangan).trim() : '';
+        if (manualNote && issues.length === 0) {
+            suggestions.push('Tindaklanjuti temuan/keterangan yang dicatat sesuai ketentuan PUIL 2020 dan prosedur pemeliharaan.');
+        }
+
+        let overall = 'ok';
+        if (issues.some(i => i.level === 'err')) overall = 'err';
+        else if (issues.some(i => i.level === 'warn')) overall = 'warn';
+
+        return {
+            overall,
+            tempStatus, tempMsg,
+            volt1Status, volt1Msg, v1CellStatus,
+            volt3Status, volt3Msg, v3CellStatus,
+            issues,
+            suggestions
+        };
+    }
+
+    function setInputClass(el, status) {
+        el.classList.remove('field-warn', 'field-err', 'field-ok');
+        if (el.value === '') return;
+        if (status === 'err') el.classList.add('field-err');
+        else if (status === 'warn') el.classList.add('field-warn');
+        else el.classList.add('field-ok');
+    }
+
+    function setBadge(el, status, text) {
+        if (!text) {
+            el.className = 'param-badge';
+            el.innerText = '';
+            return;
+        }
+        el.className = `param-badge show badge-${status}`;
+        el.innerText = text;
+    }
+
+    function evaluateFormValidation() {
+        const draft = {
+            suhuRuangan: document.getElementById('suhuRuangan').value,
+            voltNR: document.getElementById('voltNR').value,
+            voltNS: document.getElementById('voltNS').value,
+            voltNT: document.getElementById('voltNT').value,
+            voltRS: document.getElementById('voltRS').value,
+            voltST: document.getElementById('voltST').value,
+            voltRT: document.getElementById('voltRT').value
+        };
+
+        const res = analyzeReading(draft);
+
+        const suhuEl = document.getElementById('suhuRuangan');
+        setInputClass(suhuEl, suhuEl.value !== '' ? res.tempStatus : 'ok');
+        setBadge(
+            document.getElementById('badgeSuhu'),
+            res.tempStatus,
+            res.tempMsg ? (res.tempStatus === 'err' ? '🚨 ' : '⚠️ ') + res.tempMsg : ''
+        );
+
+        const nrEl = document.getElementById('voltNR');
+        const nsEl = document.getElementById('voltNS');
+        const ntEl = document.getElementById('voltNT');
+        setInputClass(nrEl, res.v1CellStatus.nr);
+        setInputClass(nsEl, res.v1CellStatus.ns);
+        setInputClass(ntEl, res.v1CellStatus.nt);
+        setBadge(
+            document.getElementById('badgeVolt1'),
+            res.volt1Status,
+            res.volt1Msg ? (res.volt1Status === 'err' ? '🚨 ' : '⚠️ ') + res.volt1Msg : ''
+        );
+
+        const rsEl = document.getElementById('voltRS');
+        const stEl = document.getElementById('voltST');
+        const rtEl = document.getElementById('voltRT');
+        setInputClass(rsEl, res.v3CellStatus.rs);
+        setInputClass(stEl, res.v3CellStatus.st);
+        setInputClass(rtEl, res.v3CellStatus.rt);
+        setBadge(
+            document.getElementById('badgeVolt3'),
+            res.volt3Status,
+            res.volt3Msg ? (res.volt3Status === 'err' ? '🚨 ' : '⚠️ ') + res.volt3Msg : ''
+        );
+
+        return res;
+    }
+
+    function clearFormValidation() {
+        document.querySelectorAll('#formPanel input').forEach(inp => {
+            inp.classList.remove('field-warn', 'field-err', 'field-ok');
+        });
+        ['badgeSuhu', 'badgeVolt1', 'badgeVolt3'].forEach(id => {
+            const el = document.getElementById(id);
+            el.className = 'param-badge';
+            el.innerText = '';
+        });
+    }
 
     function triggerCamera() {
         document.getElementById('fotoKamera').click();
@@ -667,15 +1537,8 @@
         reader.readAsDataURL(file);
     }
 
-    // --- TAMBAHAN FUNGSI UNTUK CEK STATUS HARI INI ---
     function cekStatusHariIni() {
-        const today = new Date();
-        const yyyy = today.getFullYear();
-        const mm = String(today.getMonth() + 1).padStart(2, '0');
-        const dd = String(today.getDate()).padStart(2, '0');
-        const dateStr = `${yyyy}-${mm}-${dd}`;
-
-        const isCheckedToday = globalData.some(item => item.tanggal === dateStr);
+        const isCheckedToday = globalData.some(item => item.tanggal === todayStr);
         const indikator = document.getElementById('indikatorHariIni');
 
         if (isCheckedToday) {
@@ -686,10 +1549,10 @@
             indikator.innerHTML = '⚠️ <strong>PERHATIAN:</strong> Pengecekan hari ini BELUM dilakukan!';
         }
     }
-    // -------------------------------------------------
 
     function loadDataFromServer() {
-        if(URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
+        renderCalendar(document.getElementById('filterBulan').value, []);
+        if(!URL_GOOGLE_SCRIPT || URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
             document.getElementById('statusInfo').innerText = "⚠️ URL Google Script Belum Dimasukkan!";
             document.getElementById('statusInfo').style.color = "#dc2626";
             document.getElementById('statusInfo').style.background = "#fef2f2";
@@ -700,9 +1563,9 @@
         fetch(URL_GOOGLE_SCRIPT)
             .then(response => response.json())
             .then(data => {
-                globalData = data;
+                globalData = Array.isArray(data) ? data : [];
                 renderHistory();
-                cekStatusHariIni(); // <-- Memanggil fungsi indikator di sini
+                cekStatusHariIni();
                 document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
             })
             .catch(error => {
@@ -715,7 +1578,6 @@
             });
     }
 
-    // --- FUNGSI UNTUK MEMBUKA DAN MENUTUP MODAL GAMBAR ---
     function openModal(imgSrc, tanggal, jam) {
         const modal = document.getElementById("imageModal");
         const modalImg = document.getElementById("imgModalPreview");
@@ -723,10 +1585,7 @@
         
         modal.style.display = "block";
         modalImg.src = imgSrc;
-        
-        // Atur link download agar sesuai dengan gambar yang diklik
         downloadBtn.href = imgSrc;
-        // Opsional: Buat nama file spesifik berdasarkan tanggal dan jam
         downloadBtn.download = `Foto_Panel_${tanggal}_${jam}.jpg`;
     }
 
@@ -734,47 +1593,86 @@
         document.getElementById("imageModal").style.display = "none";
     }
 
-    // Menutup modal jika user mengklik area hitam di luar gambar
     window.onclick = function(event) {
         const modal = document.getElementById("imageModal");
         if (event.target === modal) {
             modal.style.display = "none";
         }
     }
-    // -----------------------------------------------------
 
     function renderHistory() {
         const container = document.getElementById('historyContainer');
         container.innerHTML = '';
         
         const filterBulan = document.getElementById('filterBulan').value;
-        const filteredData = globalData.filter(item => item.tanggal && item.tanggal.startsWith(filterBulan));
+        const monthData = globalData.filter(item => item.tanggal && item.tanggal.startsWith(filterBulan));
+
+        renderCalendar(filterBulan, monthData);
+
+        const targetData = (selectedDateFilter && selectedDateFilter.startsWith(filterBulan))
+            ? monthData.filter(item => item.tanggal === selectedDateFilter)
+            : monthData;
         
-        const sortedData = [...filteredData].sort((a, b) => {
+        const sortedData = [...targetData].sort((a, b) => {
             const dateTimeA = new Date(`${a.tanggal} ${a.jam || '00:00'}`);
             const dateTimeB = new Date(`${b.tanggal} ${b.jam || '00:00'}`);
             return dateTimeB - dateTimeA;
         });
         
         if(sortedData.length === 0) {
-            container.innerHTML = '<p class="loading-text">Tidak ada riwayat pengecekan pada bulan tersebut.</p>';
+            const emptyMsg = (selectedDateFilter && selectedDateFilter.startsWith(filterBulan))
+                ? `Tidak ada riwayat pengecekan pada tanggal ${selectedDateFilter}.`
+                : 'Tidak ada riwayat pengecekan pada bulan tersebut.';
+            container.innerHTML = `<p class="loading-text">${emptyMsg}</p>`;
             return;
         }
 
         sortedData.forEach(item => {
-            let infoKendala = item.keterangan ? `<div class="kendala-text">📝 <strong>Keterangan:</strong> ${item.keterangan}</div>` : '';
-            
-            // --- EDIT SCRIPT RENDER FOTO: Tambahkan onclick="openModal(...)" ---
+            const analysis = analyzeReading(item);
+            const infoKendala = item.keterangan ? `<div class="kendala-text">📝 <strong>Keterangan:</strong> ${item.keterangan}</div>` : '';
+
+            let anomalyHtml = '';
+            if (analysis.issues.length > 0) {
+                const isWarnOnly = analysis.overall === 'warn';
+                anomalyHtml = `
+                    <div class="anomaly-box ${isWarnOnly ? 'warn-only' : ''}">
+                        ${isWarnOnly ? '⚠️' : '🚨'} <strong>Indikasi Parameter:</strong>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            ${analysis.issues.map(i => `<li>${i.text}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            let suggestionHtml = '';
+            if (analysis.suggestions.length > 0) {
+                suggestionHtml = `
+                    <div class="suggestion-box">
+                        💡 <strong>Saran Penanganan:</strong>
+                        <ul style="margin: 6px 0 0 18px; padding: 0;">
+                            ${analysis.suggestions.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            const tempRowClass = analysis.tempStatus === 'err' ? 'row-err' : (analysis.tempStatus === 'warn' ? 'row-warn' : '');
+            const tempTag = analysis.tempStatus === 'err' ? '<span>🚨 Panas Tinggi</span>' : (analysis.tempStatus === 'warn' ? '<span>⚠️ Hangat</span>' : '');
+
+            const v1TitleClass = analysis.volt1Status === 'err' ? 'title-err' : (analysis.volt1Status === 'warn' ? 'title-warn' : '');
+            const v3TitleClass = analysis.volt3Status === 'err' ? 'title-err' : (analysis.volt3Status === 'warn' ? 'title-warn' : '');
+
             container.innerHTML += `
-                <div class="history-card">
+                <div class="history-card ${analysis.overall !== 'ok' ? 'card-alert' : ''}">
                     <div class="history-header">
                         <span>📅 ${item.tanggal}</span>
                         <span>⏰ ${item.jam} WIB</span>
                     </div>
                     
                     <div class="history-details">
-                        <div class="detail-row">
-                            <strong>Suhu Ruangan/Panel:</strong> ${item.suhuRuangan} °C
+                        <div class="detail-row ${tempRowClass}">
+                            <span><strong>Suhu Ruangan/Panel:</strong> ${item.suhuRuangan} °C</span>
+                            ${tempTag}
                         </div>
                         
                         <div class="detail-group">
@@ -787,24 +1685,26 @@
                         </div>
 
                         <div class="detail-group">
-                            <div class="group-title">Tegangan 1 Fasa (V)</div>
+                            <div class="group-title ${v1TitleClass}">Tegangan 1 Fasa (V)</div>
                             <div class="group-grid">
-                                <div><span>N-R</span><strong>${item.voltNR}</strong></div>
-                                <div><span>N-S</span><strong>${item.voltNS}</strong></div>
-                                <div><span>N-T</span><strong>${item.voltNT}</strong></div>
+                                <div class="${analysis.v1CellStatus.nr === 'err' ? 'cell-err' : (analysis.v1CellStatus.nr === 'warn' ? 'cell-warn' : '')}"><span>N-R</span><strong>${item.voltNR}</strong></div>
+                                <div class="${analysis.v1CellStatus.ns === 'err' ? 'cell-err' : (analysis.v1CellStatus.ns === 'warn' ? 'cell-warn' : '')}"><span>N-S</span><strong>${item.voltNS}</strong></div>
+                                <div class="${analysis.v1CellStatus.nt === 'err' ? 'cell-err' : (analysis.v1CellStatus.nt === 'warn' ? 'cell-warn' : '')}"><span>N-T</span><strong>${item.voltNT}</strong></div>
                             </div>
                         </div>
 
                         <div class="detail-group">
-                            <div class="group-title">Tegangan 3 Fasa (V)</div>
+                            <div class="group-title ${v3TitleClass}">Tegangan 3 Fasa (V)</div>
                             <div class="group-grid">
-                                <div><span>R-S</span><strong>${item.voltRS}</strong></div>
-                                <div><span>S-T</span><strong>${item.voltST}</strong></div>
-                                <div><span>R-T</span><strong>${item.voltRT}</strong></div>
+                                <div class="${analysis.v3CellStatus.rs === 'err' ? 'cell-err' : (analysis.v3CellStatus.rs === 'warn' ? 'cell-warn' : '')}"><span>R-S</span><strong>${item.voltRS}</strong></div>
+                                <div class="${analysis.v3CellStatus.st === 'err' ? 'cell-err' : (analysis.v3CellStatus.st === 'warn' ? 'cell-warn' : '')}"><span>S-T</span><strong>${item.voltST}</strong></div>
+                                <div class="${analysis.v3CellStatus.rt === 'err' ? 'cell-err' : (analysis.v3CellStatus.rt === 'warn' ? 'cell-warn' : '')}"><span>R-T</span><strong>${item.voltRT}</strong></div>
                             </div>
                         </div>
                     </div>
 
+                    ${anomalyHtml}
+                    ${suggestionHtml}
                     ${infoKendala}
                     ${item.foto ? `<img src="${item.foto}" alt="Bukti Foto" onclick="openModal('${item.foto}', '${item.tanggal}', '${item.jam}')" title="Klik untuk memperbesar / simpan">` : ''}
                 </div>
@@ -814,6 +1714,15 @@
 
     document.getElementById('formPanel').addEventListener('submit', function(e) {
         e.preventDefault();
+
+        const validation = evaluateFormValidation();
+        if (validation.issues.length > 0) {
+            const summaryText = validation.issues.map(i => `- ${i.text}`).join('\n');
+            const proceed = confirm(
+                `Terdeteksi parameter di luar batas acuan PUIL 2020:\n\n${summaryText}\n\nApakah Anda tetap ingin menyimpan data ini ke server?`
+            );
+            if (!proceed) return;
+        }
         
         const btn = document.getElementById('btnSubmit');
         btn.innerText = "⏳ Sedang mengirim...";
@@ -846,6 +1755,7 @@
                 alert('Berhasil! Data tersimpan di server.');
                 document.getElementById('formPanel').reset();
                 document.getElementById('tanggal').valueAsDate = new Date();
+                clearFormValidation();
                 selectedFile = null;
                 document.getElementById('fileInfoText').innerText = "Belum ada foto yang dipilih.";
                 document.getElementById('fileInfoText').style.color = "var(--text-muted)";
@@ -864,61 +1774,81 @@
         });
     });
 
-    // FUNGSI PRINT PDF BARU (SEBULAN PENUH + KOSONGKAN JIKA TIDAK ADA)
+    function cellClassWithGroup(status, groupClass) {
+        if (status === 'err') return 'pdf-err';
+        if (status === 'warn') return 'pdf-warn';
+        return groupClass || '';
+    }
+
     function printPDF() {
         const filterBulan = document.getElementById('filterBulan').value; 
         
         if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
         
         const [tahun, bulan] = filterBulan.split('-');
-        // Mengubah format angka bulan menjadi nama bulan (ex: Agustus 2026)
         const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
         document.getElementById('printSubtitle').innerText = `Periode: ${namaBulan}`;
 
         const tbody = document.getElementById('printTableBody');
         tbody.innerHTML = '';
 
-        // Mendapatkan total hari dalam bulan yang dipilih (misal Agustus = 31 hari)
         const daysInMonth = new Date(tahun, bulan, 0).getDate();
 
-        // Looping pembuatan baris dari tanggal 1 sampai akhir bulan
         for (let i = 1; i <= daysInMonth; i++) {
             const dayStr = i.toString().padStart(2, '0');
-            const dateStr = `${tahun}-${bulan}-${dayStr}`; // Format: 2026-08-01
+            const dateStr = `${tahun}-${bulan}-${dayStr}`;
             
-            // Cari apakah di tanggal ini ada data pengecekan di globalData
             const dataForDay = globalData.filter(item => item.tanggal === dateStr);
             
             if (dataForDay.length > 0) {
-                // Jika di hari tersebut ada data (bisa jadi lebih dari 1 pengecekan, kita urutkan dari jam terkecil)
                 dataForDay.sort((a, b) => (a.jam || "00:00").localeCompare(b.jam || "00:00"));
 
                 dataForDay.forEach(item => {
+                    const analysis = analyzeReading(item);
                     let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
-                    let kendalaTeks = item.keterangan ? item.keterangan : '';
+
+                    const hasManualNote = item.keterangan && String(item.keterangan).trim() !== '';
+                    const hasIssue = analysis.issues.length > 0;
+
+                    let baseNote = '';
+                    if (hasManualNote) {
+                        baseNote = String(item.keterangan).trim();
+                    } else if (!hasIssue) {
+                        baseNote = 'Kondisi baik dan aman';
+                    }
+
+                    const anomalyNote = hasIssue
+                        ? `${baseNote ? '<br>' : ''}<strong>[Kendala: ${analysis.issues.map(x => x.text).join('; ')}]</strong>`
+                        : '';
+
+                    const saranNote = analysis.suggestions.length > 0
+                        ? `<span class="pdf-saran"><strong>Saran:</strong> ${analysis.suggestions.join(' ')}</span>`
+                        : '';
+
+                    const kendalaTeks = `${baseNote}${anomalyNote}${saranNote}`;
+                    const noteClass = analysis.overall === 'err' ? 'pdf-err' : (analysis.overall === 'warn' ? 'pdf-warn' : '');
 
                     let row = `
                         <tr>
                             <td>${item.tanggal}</td>
                             <td>${item.jam}</td>
-                            <td>${item.suhuRuangan}</td>
+                            <td class="${cellClassWithGroup(analysis.tempStatus, '')}">${item.suhuRuangan}</td>
                             <td>${item.bebanR}</td>
                             <td>${item.bebanS}</td>
                             <td>${item.bebanT}</td>
-                            <td>${item.voltNR}</td>
-                            <td>${item.voltNS}</td>
-                            <td>${item.voltNT}</td>
-                            <td>${item.voltRS}</td>
-                            <td>${item.voltST}</td>
-                            <td>${item.voltRT}</td>
-                            <td>${kendalaTeks}</td>
+                            <td class="${cellClassWithGroup(analysis.v1CellStatus.nr, 'col-v1')}">${item.voltNR}</td>
+                            <td class="${cellClassWithGroup(analysis.v1CellStatus.ns, 'col-v1')}">${item.voltNS}</td>
+                            <td class="${cellClassWithGroup(analysis.v1CellStatus.nt, 'col-v1')}">${item.voltNT}</td>
+                            <td class="${cellClassWithGroup(analysis.v3CellStatus.rs, 'col-v3')}">${item.voltRS}</td>
+                            <td class="${cellClassWithGroup(analysis.v3CellStatus.st, 'col-v3')}">${item.voltST}</td>
+                            <td class="${cellClassWithGroup(analysis.v3CellStatus.rt, 'col-v3')}">${item.voltRT}</td>
+                            <td class="td-left ${noteClass}">${kendalaTeks}</td>
                             <td>${imgTag}</td>
                         </tr>
                     `;
                     tbody.innerHTML += row;
                 });
             } else {
-                // JIKA BELUM ADA DATA, Buat baris dengan kolom dikosongkan (hanya isi tanggal)
                 let row = `
                     <tr>
                         <td>${dateStr}</td>
@@ -927,12 +1857,12 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
+                        <td class="col-v1"></td>
+                        <td class="col-v1"></td>
+                        <td class="col-v1"></td>
+                        <td class="col-v3"></td>
+                        <td class="col-v3"></td>
+                        <td class="col-v3"></td>
                         <td></td>
                         <td></td>
                     </tr>
