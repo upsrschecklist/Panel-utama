@@ -28,27 +28,27 @@
             --ok-border: #86efac;
         }
 
-        body { 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
-            background-color: var(--bg-color); 
-            margin: 0; 
-            padding: 24px; 
-            color: var(--text-main); 
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 24px;
+            color: var(--text-main);
             line-height: 1.5;
         }
 
-        .container { 
-            max-width: 700px; 
-            margin: auto; 
-            background: var(--card-bg); 
-            padding: 32px; 
-            border-radius: 16px; 
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); 
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
         }
 
         .header-brand {
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
         .header-brand h4 {
@@ -60,27 +60,57 @@
             font-weight: 700;
         }
 
-        h2 { 
-            text-align: center; 
-            color: var(--text-main); 
-            margin: 0 0 12px 0; 
+        h2 {
+            text-align: center;
+            color: var(--text-main);
+            margin: 0 0 12px 0;
             font-size: 24px;
         }
 
-        .status-koneksi { 
-            text-align: center; 
-            font-size: 13px; 
-            margin-bottom: 28px; 
-            color: var(--success); 
-            font-weight: 500;
-            background: #f0fdf4;
-            padding: 8px 12px;
-            border-radius: 9999px;
-            display: inline-block;
+        /* Tombol Status Google Sheets (Hanya Google Sheets + Indikator) */
+        .status-koneksi-btn {
             width: 100%;
-            box-sizing: border-box;
+            margin-top: 0;
+            margin-bottom: 24px;
+            padding: 10px 16px;
+            border-radius: 9999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            cursor: pointer;
             border: 1px solid #bbf7d0;
+            background: #f0fdf4;
+            color: #166534;
+            transition: all 0.2s ease;
         }
+        .status-koneksi-btn.state-loading {
+            background: #fef9c3;
+            color: #854d0e;
+            border-color: #fde047;
+        }
+        .status-koneksi-btn.state-ok {
+            background: #f0fdf4;
+            color: #166534;
+            border-color: #86efac;
+        }
+        .status-koneksi-btn.state-err {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
+        .status-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+        .state-loading .status-dot { background: #eab308; box-shadow: 0 0 0 3px rgba(234,179,8,0.25); }
+        .state-ok .status-dot { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.22); }
+        .state-err .status-dot { background: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,0.25); }
 
         .status-hari-ini {
             text-align: center;
@@ -112,25 +142,22 @@
             100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
 
-        .form-group { 
-            margin-bottom: 20px; 
-        }
-
-        label { 
-            font-weight: 600; 
-            display: block; 
-            margin-bottom: 8px; 
+        .form-group { margin-bottom: 20px; }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
             font-size: 13px;
             color: #475569;
         }
 
-        input[type="text"], input[type="date"], input[type="time"], input[type="number"], input[type="month"], select, textarea { 
-            width: 100%; 
-            padding: 12px 14px; 
-            border: 1.5px solid var(--border-color); 
-            border-radius: 10px; 
-            box-sizing: border-box; 
-            font-size: 14px; 
+        input[type="text"], input[type="date"], input[type="time"], input[type="number"], input[type="month"], select, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 14px;
             font-family: inherit;
             background: #fff;
             color: var(--text-main);
@@ -153,9 +180,7 @@
             border-color: var(--err-border) !important;
             color: var(--err-text) !important;
         }
-        input.field-ok {
-            border-color: var(--ok-border);
-        }
+        input.field-ok { border-color: var(--ok-border); }
 
         .param-badge {
             margin-top: 8px;
@@ -165,31 +190,12 @@
             font-weight: 600;
             display: none;
         }
-        .param-badge.show {
-            display: block;
-        }
-        .badge-ok {
-            background: var(--ok-bg);
-            color: var(--ok-text);
-            border: 1px solid var(--ok-border);
-        }
-        .badge-warn {
-            background: var(--warn-bg);
-            color: var(--warn-text);
-            border: 1px solid var(--warn-border);
-        }
-        .badge-err {
-            background: var(--err-bg);
-            color: var(--err-text);
-            border: 1px solid var(--err-border);
-        }
+        .param-badge.show { display: block; }
+        .badge-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+        .badge-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+        .badge-err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); }
 
-        .photo-options {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
+        .photo-options { display: flex; gap: 10px; margin-bottom: 8px; }
         .btn-photo-opt {
             flex: 1;
             padding: 10px;
@@ -204,548 +210,303 @@
             transition: all 0.2s;
             margin-top: 0;
         }
+        .btn-photo-opt:hover { background: #e2e8f0; border-color: var(--primary); color: var(--primary); }
+        .file-info { font-size: 12px; color: var(--text-muted); font-style: italic; margin-top: 4px; }
 
-        .btn-photo-opt:hover {
-            background: #e2e8f0;
-            border-color: var(--primary);
+        .row-group { display: flex; gap: 16px; }
+        .row-group > div { flex: 1; }
+
+        fieldset {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            background: #f8fafc;
+        }
+        legend {
+            font-weight: 600;
+            font-size: 13px;
             color: var(--primary);
-        }
-
-        .file-info {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-style: italic;
-            margin-top: 4px;
-        }
-
-        .row-group { 
-            display: flex; 
-            gap: 16px; 
-        }
-        .row-group > div { 
-            flex: 1; 
-        }
-
-        fieldset { 
-            border: 1.5px solid #e2e8f0; 
-            border-radius: 12px; 
-            padding: 16px 20px; 
-            margin-bottom: 20px; 
-            background: #f8fafc; 
-        }
-
-        legend { 
-            font-weight: 600; 
-            font-size: 13px; 
-            color: var(--primary); 
-            padding: 0 8px; 
+            padding: 0 8px;
             background: #fff;
             border: 1px solid #e2e8f0;
             border-radius: 6px;
         }
 
-        button { 
-            width: 100%; 
-            padding: 14px; 
-            background: var(--primary); 
-            color: white; 
-            border: none; 
-            border-radius: 10px; 
-            font-size: 15px; 
-            cursor: pointer; 
-            font-weight: 600; 
-            margin-top: 10px; 
+        button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
             transition: background 0.2s, transform 0.1s;
         }
+        button:hover { background: var(--primary-hover); }
+        button:active { transform: scale(0.99); }
+        button:disabled { background: #cbd5e1; cursor: not-allowed; }
 
-        button:hover { 
-            background: var(--primary-hover); 
-        }
-
-        button:active {
-            transform: scale(0.99);
-        }
-
-        button:disabled { 
-            background: #cbd5e1; 
-            cursor: not-allowed; 
-        }
-        
-        .action-box { 
-            background: #f0fdf4; 
-            padding: 20px; 
-            border-radius: 12px; 
-            margin-top: 32px; 
-            border: 1.5px solid #bbf7d0;
-        }
-
-        .btn-pdf { 
-            background: #dc2626; 
-            margin-top: 12px;
-        }
-        .btn-pdf:hover { 
-            background: #b91c1c; 
-        }
+        .btn-pdf { background: #dc2626; margin-top: 10px; }
+        .btn-pdf:hover { background: #b91c1c; }
 
         .section-title {
             color: var(--text-main);
             text-align: center;
             font-size: 18px;
-            margin-top: 36px;
+            margin-top: 32px;
             margin-bottom: 14px;
             font-weight: 700;
             letter-spacing: 0.3px;
         }
 
-        /* --- KALENDER RIWAYAT --- */
+        /* Kartu Kalender + Pilihan Bulan + PDF (Disatukan) */
         .calendar-card {
             background: #ffffff;
             border: 1.5px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 16px;
+            border-radius: 16px;
+            padding: 18px;
             margin-bottom: 18px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
-
         .cal-top-header {
-            margin-bottom: 12px;
-        }
-
-        .cal-month-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--text-main);
             display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .cal-stats-line {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 4px;
-            font-weight: 500;
-        }
-
-        .cal-stats-line strong {
-            color: var(--text-main);
-        }
-
-        .cal-actions {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .btn-cal-action {
-            width: auto;
-            flex: 0 0 auto;
-            margin-top: 0;
-            padding: 7px 12px;
-            font-size: 12px;
-            font-weight: 600;
-            border-radius: 8px;
-            background: #ffffff;
-            color: var(--text-main);
-            border: 1.5px solid var(--border-color);
-            cursor: pointer;
-            transition: all 0.18s ease;
-        }
-
-        .btn-cal-action:hover {
-            background: #f1f5f9;
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-cal-action.active-all {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-        }
-
-        .cal-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-            padding-bottom: 10px;
+            flex-direction: column;
+            gap: 4px;
+            padding-bottom: 12px;
             border-bottom: 1px solid #f1f5f9;
         }
+        .cal-month-title { font-size: 16px; font-weight: 700; color: var(--text-main); }
+        .cal-stats-line { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .cal-stats-line strong { color: var(--text-main); }
 
-        .legend-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-weight: 500;
-        }
-
-        .legend-dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 999px;
-            display: inline-block;
-        }
-
-        .legend-dot.done {
-            background: #10b981;
-        }
-
-        .legend-box {
-            width: 10px;
-            height: 10px;
-            border-radius: 3px;
-            display: inline-block;
-            border: 1.5px solid #cbd5e1;
-            background: #f8fafc;
-        }
-
-        .legend-box.missed {
-            border-color: #ef4444;
-            background: #fef2f2;
-        }
-
-        .cal-weekdays {
+        .cal-report-bar {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
             display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-            text-align: center;
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-bottom: 6px;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: end;
         }
-
-        .cal-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 6px;
-        }
-
-        .cal-day-empty {
-            min-height: 46px;
-            border-radius: 10px;
-            background: transparent;
-        }
-
-        .cal-day-btn {
-            width: 100%;
+        .cal-report-bar .form-group { margin-bottom: 0; }
+        .cal-report-bar label { margin-bottom: 5px; color: #065f46; }
+        .cal-report-bar input[type="month"] { padding: 9px 12px; font-size: 13.5px; }
+        .cal-report-bar .btn-pdf {
+            width: auto;
             margin-top: 0;
-            padding: 6px 2px;
-            min-height: 46px;
-            border-radius: 10px;
-            border: 1.5px solid #e2e8f0;
-            background: #f8fafc;
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            cursor: pointer;
-            transition: all 0.15s ease;
+            padding: 10px 16px;
+            font-size: 13.5px;
+            white-space: nowrap;
+        }
+        @media (max-width: 560px) {
+            .cal-report-bar { grid-template-columns: 1fr; }
+            .cal-report-bar .btn-pdf { width: 100%; }
         }
 
-        .cal-day-btn:hover {
-            border-color: var(--primary);
-            transform: translateY(-1px);
+        .cal-actions { display: flex; gap: 8px; margin: 12px 0; }
+        .btn-cal-action {
+            width: auto; margin-top: 0; padding: 7px 12px; font-size: 12px; font-weight: 600;
+            border-radius: 8px; background: #ffffff; color: var(--text-main); border: 1.5px solid var(--border-color);
         }
+        .btn-cal-action.active-all { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        .cal-day-btn.day-done {
-            background: #dcfce7;
-            border-color: #86efac;
-            color: #166534;
+        .cal-legend {
+            display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--text-muted);
+            margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;
         }
+        .legend-item { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; }
+        .legend-dot { width: 9px; height: 9px; border-radius: 999px; background: #10b981; }
+        .legend-box { width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid #cbd5e1; background: #f8fafc; }
+        .legend-box.missed { border-color: #ef4444; background: #fef2f2; }
 
-        .cal-day-btn.day-missed {
-            background: #fef2f2;
-            border-color: #fca5a5;
-            color: #991b1b;
+        .cal-weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+        .cal-weekdays { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+        .cal-day-empty { min-height: 46px; }
+        .cal-day-btn {
+            width: 100%; margin-top: 0; padding: 6px 2px; min-height: 46px; border-radius: 10px;
+            border: 1.5px solid #e2e8f0; background: #f8fafc; color: var(--text-main);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
         }
-
-        .cal-day-btn.day-today {
-            box-shadow: 0 0 0 2px var(--primary);
-            font-weight: 700;
-        }
-
-        .cal-day-btn.day-selected {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #ffffff;
-            box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
-        }
-
-        .cal-day-num {
-            font-size: 13px;
-            font-weight: 700;
-            line-height: 1.1;
-        }
-
-        .cal-day-sub {
-            font-size: 10px;
-            font-weight: 700;
-            line-height: 1;
-            opacity: 0.9;
-        }
+        .cal-day-btn.day-done { background: #dcfce7; border-color: #86efac; color: #166534; }
+        .cal-day-btn.day-missed { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+        .cal-day-btn.day-today { box-shadow: 0 0 0 2px var(--primary); font-weight: 700; }
+        .cal-day-btn.day-selected { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+        .cal-day-num { font-size: 13px; font-weight: 700; line-height: 1.1; }
+        .cal-day-sub { font-size: 10px; font-weight: 700; line-height: 1; }
 
         .cal-selected-banner {
-            margin-top: 12px;
-            padding: 10px 12px;
-            border-radius: 10px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            font-size: 12.5px;
-            font-weight: 600;
+            margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+            background: #f8fafc; border: 1px solid #e2e8f0; font-size: 12.5px; font-weight: 600;
+        }
+
+        .history-trigger-card {
+            width: 100%;
+            margin-top: 0;
+            margin-bottom: 12px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
             color: var(--text-main);
+            text-align: left;
             display: flex;
             align-items: center;
-            gap: 6px;
-        }
-
-        .history-card { 
-            border: 1.5px solid #e2e8f0; 
-            padding: 16px; 
-            border-radius: 12px; 
-            margin-bottom: 16px; 
-            background: #ffffff; 
-            font-size: 13px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            transition: transform 0.2s;
-        }
-
-        .history-card.card-alert {
-            border-color: #fca5a5;
-            background: #fffafa;
-        }
-
-        .history-card:hover {
-            border-color: #cbd5e1;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-        }
-
-        .history-card img { 
-            max-width: 100%; 
-            height: auto; 
-            border-radius: 8px; 
-            margin-top: 16px; 
-            max-height: 200px; 
-            object-fit: contain;
-            border: 1px solid #e2e8f0;
-            cursor: pointer; 
-            transition: opacity 0.3s;
-        }
-
-        .history-card img:hover {
-            opacity: 0.8; 
-        }
-
-        .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 9999; 
-            padding-top: 50px; 
-            left: 0; 
-            top: 0; 
-            width: 100%; 
-            height: 100%; 
-            overflow: auto; 
-            background-color: rgba(0,0,0,0.9); 
-        }
-
-        .modal-content {
-            margin: auto;
-            display: block;
-            width: 90%;
-            max-width: 700px;
-            border-radius: 8px;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 15px;
-            right: 25px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            transition: 0.3s;
-            cursor: pointer;
-        }
-
-        .close-modal:hover,
-        .close-modal:focus {
-            color: #bbb;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .btn-download-img {
-            display: block;
-            width: 250px;
-            max-width: 80%;
-            margin: 20px auto;
-            padding: 12px;
-            background: var(--primary);
-            color: white;
-            text-align: center;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-download-img:hover {
-            background: var(--primary-hover);
-        }
-
-        .history-header { 
-            display: flex; 
-            justify-content: space-between; 
-            font-weight: 600; 
-            border-bottom: 1.5px solid #f1f5f9; 
-            padding-bottom: 12px; 
-            margin-bottom: 12px; 
-            color: var(--primary); 
-            font-size: 14px;
-        }
-
-        .history-details {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .detail-row {
-            background: #f8fafc;
-            padding: 8px 12px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-            color: var(--text-main);
-            display: flex;
             justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 6px;
+            gap: 12px;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
         }
-
-        .detail-row.row-warn {
-            background: var(--warn-bg);
-            border-color: var(--warn-border);
-            color: var(--warn-text);
-        }
-
-        .detail-row.row-err {
-            background: var(--err-bg);
-            border-color: var(--err-border);
-            color: var(--err-text);
-        }
-
-        .detail-group {
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .group-title {
-            background: #f1f5f9;
-            padding: 6px 10px;
+        .history-trigger-card:hover { border-color: var(--primary); background: #f8fafc; }
+        .history-trigger-card.card-alert { border-color: #fca5a5; background: #fffafa; }
+        .trigger-meta { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+        .trigger-cta {
+            background: #f0fdfa;
+            color: var(--primary);
+            border: 1px solid #99f6e4;
+            padding: 6px 12px;
+            border-radius: 999px;
             font-size: 12px;
             font-weight: 700;
-            color: var(--primary);
-            text-align: center;
-            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
         }
 
-        .group-title.title-warn {
-            background: var(--warn-bg);
-            color: var(--warn-text);
-            border-bottom-color: var(--warn-border);
-        }
-
-        .group-title.title-err {
-            background: var(--err-bg);
-            color: var(--err-text);
-            border-bottom-color: var(--err-border);
-        }
-
-        .group-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            text-align: center;
-            background: #ffffff;
-        }
-
-        .group-grid > div {
-            padding: 8px;
-            border-right: 1px solid #e2e8f0;
-        }
-
-        .group-grid > div:last-child {
-            border-right: none;
-        }
-
-        .group-grid span {
-            display: block;
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-
-        .group-grid strong {
-            font-size: 14px;
-            color: var(--text-main);
-        }
-
-        .anomaly-box {
-            color: var(--err-text);
-            background: var(--err-bg);
-            padding: 10px 12px;
-            border-radius: 8px;
+        .status-note-ok {
+            color: #166534;
+            background: #f0fdf4;
+            padding: 12px 14px;
+            border-radius: 10px;
             margin-top: 12px;
             font-weight: 600;
-            border: 1px solid var(--err-border);
-            font-size: 12px;
+            border: 1px solid #86efac;
+            font-size: 13px;
         }
-
-        .anomaly-box.warn-only {
-            color: var(--warn-text);
-            background: var(--warn-bg);
-            border-color: var(--warn-border);
-        }
-
-        .suggestion-box {
-            color: #0f172a;
-            background: #f0f9ff;
-            padding: 10px 12px;
-            border-radius: 8px;
-            margin-top: 10px;
-            border: 1px solid #bae6fd;
-            font-size: 12px;
-        }
-
-        .kendala-text { 
-            color: #991b1b; 
-            background: #fef2f2; 
-            padding: 10px; 
-            border-radius: 8px; 
-            margin-top: 12px; 
-            font-weight: 500; 
+        .kendala-text {
+            color: #991b1b;
+            background: #fef2f2;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-top: 12px;
+            font-weight: 500;
             border: 1px solid #fecaca;
+            font-size: 13px;
+        }
+        .anomaly-box {
+            color: var(--err-text); background: var(--err-bg); padding: 10px 12px;
+            border-radius: 8px; margin-top: 10px; font-weight: 600; border: 1px solid var(--err-border); font-size: 12px;
+        }
+        .anomaly-box.warn-only { color: var(--warn-text); background: var(--warn-bg); border-color: var(--warn-border); }
+        .suggestion-box {
+            color: #0f172a; background: #f0f9ff; padding: 10px 12px;
+            border-radius: 8px; margin-top: 10px; border: 1px solid #bae6fd; font-size: 12px;
+        }
+        .loading-text { text-align: center; color: var(--text-muted); font-style: italic; padding: 20px; }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            overflow: auto;
+            background-color: rgba(15, 23, 42, 0.72);
+            padding: 18px;
+            box-sizing: border-box;
+        }
+        .modal-sheet {
+            background: #ffffff;
+            max-width: 600px;
+            margin: 16px auto;
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .modal-title { font-size: 18px; font-weight: 700; color: var(--text-main); margin: 0; }
+        .modal-actions-inline { display: flex; align-items: center; gap: 6px; }
+        .icon-btn {
+            width: auto; margin-top: 0; padding: 7px 12px; border-radius: 10px;
+            background: #ffffff; color: var(--text-main); border: 1.5px solid #cbd5e1;
+            font-size: 13px; line-height: 1.2;
+        }
+        .icon-btn:hover { background: #f1f5f9; border-color: var(--primary); }
+        .icon-btn.close-btn { background: #ffffff; color: #334155; border-color: #cbd5e1; }
+
+        .detail-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .detail-chip {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+            border-radius: 999px; font-size: 12.5px; font-weight: 600;
+            background: #f8fafc; border: 1px solid #cbd5e1; color: #1e293b;
+        }
+        .detail-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+        .detail-kpi-card {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px;
+        }
+        .detail-kpi-card .kpi-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
+        .detail-kpi-card .kpi-val { font-size: 19px; font-weight: 700; color: var(--text-main); }
+        .detail-group { border: 1.5px solid #e2e8f0; border-radius: 14px; overflow: hidden; margin-top: 12px; background: #fff; }
+        .group-hdr {
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            padding: 8px 14px; font-size: 12.5px; font-weight: 700; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+        }
+        .group-hdr .hdr-left { color: var(--primary); }
+        .group-hdr .hdr-right { color: var(--primary); font-weight: 700; text-align: right; }
+        .group-hdr.title-warn { background: var(--warn-bg); border-bottom-color: var(--warn-border); }
+        .group-hdr.title-warn .hdr-left, .group-hdr.title-warn .hdr-right { color: var(--warn-text); }
+        .group-hdr.title-err { background: var(--err-bg); border-bottom-color: var(--err-border); }
+        .group-hdr.title-err .hdr-left, .group-hdr.title-err .hdr-right { color: var(--err-text); }
+
+        .group-grid { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; background: #fff; }
+        .group-grid > div { padding: 10px 8px; border-right: 1px solid #e2e8f0; }
+        .group-grid > div:last-child { border-right: none; }
+        .group-grid span { display: block; font-size: 11.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 2px; }
+        .group-grid strong { font-size: 16px; color: var(--text-main); }
+
+        .detail-photo-box {
+            margin-top: 12px; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 12px; background: #f8fafc;
+        }
+        .detail-photo-caption { font-size: 12.5px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+        .detail-photo {
+            width: 100%; max-height: 290px; object-fit: contain; border-radius: 10px;
+            background: #fff; cursor: pointer; display: block;
+        }
+        .edit-photo-preview {
+            width: 100%; max-height: 210px; object-fit: contain; border-radius: 10px;
+            border: 1px solid #cbd5e1; background: #f8fafc; margin-bottom: 8px; display: block;
         }
 
-        .loading-text { 
-            text-align: center; 
-            color: var(--text-muted); 
-            font-style: italic; 
-            padding: 20px;
+        .edit-footer-actions { display: flex; gap: 10px; margin-top: 14px; }
+        .btn-delete { background: #dc2626; flex: 1; margin-top: 0; }
+        .btn-delete:hover { background: #b91c1c; }
+        .btn-save-edit { background: var(--primary); flex: 2; margin-top: 0; }
+        .btn-secondary { background: #475569; margin-top: 8px; }
+        .btn-secondary:hover { background: #334155; }
+
+        .code-preview {
+            background: #0f172a; color: #e2e7f0; padding: 12px; border-radius: 10px;
+            font-size: 11.5px; max-height: 200px; overflow: auto; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         }
 
-        /* --- AREA CETAK PRINT / PDF --- */
+        .modal-content { margin: 24px auto; display: block; width: 90%; max-width: 700px; border-radius: 8px; }
+        .btn-download-img {
+            display: block; width: 250px; max-width: 80%; margin: 16px auto; padding: 12px;
+            background: var(--primary); color: white; text-align: center; border-radius: 8px;
+            text-decoration: none; font-weight: bold; font-size: 14px;
+        }
+
+        /* --- AREA CETAK PRINT / PDF (TIDAK DIUBAH) --- */
         #printArea { display: none; }
         @media print {
             body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -755,149 +516,44 @@
             #printArea h2 { text-align: center; margin-bottom: 3px; font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
             #printArea h3 { text-align: center; margin: 0 0 2px 0; font-size: 13px; color: #0f766e; text-transform: uppercase; letter-spacing: 1px; }
             #printArea p.print-subtitle { text-align: center; margin-top: 0; font-size: 11.5px; margin-bottom: 12px; font-weight: 600; color: #334155; }
-            
-            #printArea table { 
-                width: 100%; 
-                border-collapse: collapse; 
-                font-size: 9px; 
-            }
-            #printArea th, #printArea td { 
-                border: 1px solid #1e293b; 
-                padding: 5px 4px; 
-                text-align: center; 
-                vertical-align: middle;
-            }
-            #printArea th { 
-                background-color: #f1f5f9; 
-                font-weight: 700; 
-            }
-            #printArea thead tr:first-child th {
-                border-bottom: 2px solid #1e293b;
-            }
 
-            /* --- PERBEDAAN WARNA TEGANGAN 1 FASA & 3 FASA --- */
-            #printArea th.col-v1-hdr {
-                background-color: #d1fae5;
-                color: #065f46;
-            }
-            #printArea th.col-v1-sub {
-                background-color: #ecfdf5;
-                color: #047857;
-            }
-            #printArea td.col-v1 {
-                background-color: #f7fdfb;
-            }
+            #printArea table { width: 100%; border-collapse: collapse; font-size: 9px; }
+            #printArea th, #printArea td { border: 1px solid #1e293b; padding: 5px 4px; text-align: center; vertical-align: middle; }
+            #printArea th { background-color: #f1f5f9; font-weight: 700; }
+            #printArea thead tr:first-child th { border-bottom: 2px solid #1e293b; }
 
-            #printArea th.col-v3-hdr {
-                background-color: #ede9fe;
-                color: #5b21b6;
-            }
-            #printArea th.col-v3-sub {
-                background-color: #f5f3ff;
-                color: #6d28d9;
-            }
-            #printArea td.col-v3 {
-                background-color: #faf9ff;
-            }
+            #printArea th.col-v1-hdr { background-color: #d1fae5; color: #065f46; }
+            #printArea th.col-v1-sub { background-color: #ecfdf5; color: #047857; }
+            #printArea td.col-v1 { background-color: #f7fdfb; }
 
-            #printArea td.td-left {
-                text-align: left;
-            }
-            #printArea td.pdf-warn {
-                background-color: #fef3c7 !important;
-                color: #92400e !important;
-                font-weight: 600;
-            }
-            #printArea td.pdf-err {
-                background-color: #fee2e2 !important;
-                color: #991b1b !important;
-                font-weight: 700;
-            }
-            .pdf-saran {
-                display: block;
-                margin-top: 3px;
-                color: #0f172a;
-                font-weight: 500;
-                font-size: 8.5px;
-            }
+            #printArea th.col-v3-hdr { background-color: #ede9fe; color: #5b21b6; }
+            #printArea th.col-v3-sub { background-color: #f5f3ff; color: #6d28d9; }
+            #printArea td.col-v3 { background-color: #faf9ff; }
+
+            #printArea td.td-left { text-align: left; }
+            #printArea td.pdf-warn { background-color: #fef3c7 !important; color: #92400e !important; font-weight: 600; }
+            #printArea td.pdf-err { background-color: #fee2e2 !important; color: #991b1b !important; font-weight: 700; }
+            .pdf-saran { display: block; margin-top: 3px; color: #0f172a; font-weight: 500; font-size: 8.5px; }
             #printArea img { max-height: 35px; max-width: 50px; object-fit: contain; }
 
             .print-footer-notes {
-                margin-top: 14px;
-                border: 1px solid #cbd5e1;
-                border-left: 4px solid #0f766e;
-                border-radius: 6px;
-                background-color: #f8fafc;
-                padding: 10px 14px;
-                page-break-inside: avoid;
-                break-inside: avoid;
+                margin-top: 14px; border: 1px solid #cbd5e1; border-left: 4px solid #0f766e;
+                border-radius: 6px; background-color: #f8fafc; padding: 10px 14px;
+                page-break-inside: avoid; break-inside: avoid;
             }
             .print-footer-header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                border-bottom: 1px solid #e2e8f0;
-                padding-bottom: 6px;
-                margin-bottom: 8px;
-                font-size: 10px;
-                font-weight: 700;
-                color: #0f172a;
+                display: flex; justify-content: space-between; align-items: center;
+                border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 8px;
+                font-size: 10px; font-weight: 700; color: #0f172a;
             }
-            .print-legend-pills {
-                display: flex;
-                gap: 8px;
-                font-size: 8.5px;
-                font-weight: 600;
-                flex-wrap: wrap;
-            }
-            .pill-v1 {
-                background: #d1fae5;
-                color: #065f46;
-                border: 1px solid #6ee7b7;
-                padding: 1px 7px;
-                border-radius: 999px;
-            }
-            .pill-v3 {
-                background: #ede9fe;
-                color: #5b21b6;
-                border: 1px solid #c4b5fd;
-                padding: 1px 7px;
-                border-radius: 999px;
-            }
-            .pill-warn {
-                background: #fef3c7;
-                color: #92400e;
-                border: 1px solid #fcd34d;
-                padding: 1px 7px;
-                border-radius: 999px;
-            }
-            .pill-err {
-                background: #fee2e2;
-                color: #991b1b;
-                border: 1px solid #fca5a5;
-                padding: 1px 7px;
-                border-radius: 999px;
-            }
-            .print-param-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr 1fr;
-                gap: 7px 14px;
-                font-size: 9px;
-                line-height: 1.45;
-                color: #334155;
-            }
-            .print-param-item {
-                background: #ffffff;
-                border: 1px solid #e2e8f0;
-                border-radius: 5px;
-                padding: 6px 9px;
-            }
-            .print-param-item .param-label {
-                font-weight: 700;
-                color: #0f172a;
-                display: block;
-                margin-bottom: 2px;
-            }
+            .print-legend-pills { display: flex; gap: 8px; font-size: 8.5px; font-weight: 600; flex-wrap: wrap; }
+            .pill-v1 { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; padding: 1px 7px; border-radius: 999px; }
+            .pill-v3 { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; padding: 1px 7px; border-radius: 999px; }
+            .pill-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 1px 7px; border-radius: 999px; }
+            .pill-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; padding: 1px 7px; border-radius: 999px; }
+            .print-param-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px 14px; font-size: 9px; line-height: 1.45; color: #334155; }
+            .print-param-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px; padding: 6px 9px; }
+            .print-param-item .param-label { font-weight: 700; color: #0f172a; display: block; margin-bottom: 2px; }
 
             @page { size: A4 landscape; margin: 10mm; }
         }
@@ -910,11 +566,14 @@
         <h4>RS Hermina Solo</h4>
         <h2>Pengecekan Panel Utama</h2>
     </div>
-    
-    <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
-    
+
+    <button type="button" id="statusInfo" class="status-koneksi-btn state-loading" onclick="openSheetModal()">
+        <span class="status-dot"></span>
+        <span>Google Sheets</span>
+    </button>
+
     <div id="indikatorHariIni" class="status-hari-ini"></div>
-    
+
     <form id="formPanel">
         <div class="row-group">
             <div class="form-group">
@@ -936,36 +595,18 @@
         <fieldset>
             <legend>Beban (RST) - Satuan Ampere (A)</legend>
             <div class="row-group">
-                <div class="form-group">
-                    <label>Beban R</label>
-                    <input type="number" step="0.1" id="bebanR" placeholder="0" required>
-                </div>
-                <div class="form-group">
-                    <label>Beban S</label>
-                    <input type="number" step="0.1" id="bebanS" placeholder="0" required>
-                </div>
-                <div class="form-group">
-                    <label>Beban T</label>
-                    <input type="number" step="0.1" id="bebanT" placeholder="0" required>
-                </div>
+                <div class="form-group"><label>Beban R</label><input type="number" step="0.1" id="bebanR" placeholder="0" required></div>
+                <div class="form-group"><label>Beban S</label><input type="number" step="0.1" id="bebanS" placeholder="0" required></div>
+                <div class="form-group"><label>Beban T</label><input type="number" step="0.1" id="bebanT" placeholder="0" required></div>
             </div>
         </fieldset>
 
         <fieldset>
             <legend>Tegangan 1 Fasa - Satuan Volt (V)</legend>
             <div class="row-group">
-                <div class="form-group">
-                    <label>N - R</label>
-                    <input type="number" step="0.1" id="voltNR" placeholder="220" required oninput="evaluateFormValidation()">
-                </div>
-                <div class="form-group">
-                    <label>N - S</label>
-                    <input type="number" step="0.1" id="voltNS" placeholder="220" required oninput="evaluateFormValidation()">
-                </div>
-                <div class="form-group">
-                    <label>N - T</label>
-                    <input type="number" step="0.1" id="voltNT" placeholder="220" required oninput="evaluateFormValidation()">
-                </div>
+                <div class="form-group"><label>N - R</label><input type="number" step="0.1" id="voltNR" placeholder="220" required oninput="evaluateFormValidation()"></div>
+                <div class="form-group"><label>N - S</label><input type="number" step="0.1" id="voltNS" placeholder="220" required oninput="evaluateFormValidation()"></div>
+                <div class="form-group"><label>N - T</label><input type="number" step="0.1" id="voltNT" placeholder="220" required oninput="evaluateFormValidation()"></div>
             </div>
             <div id="badgeVolt1" class="param-badge"></div>
         </fieldset>
@@ -973,18 +614,9 @@
         <fieldset>
             <legend>Tegangan 3 Fasa - Satuan Volt (V)</legend>
             <div class="row-group">
-                <div class="form-group">
-                    <label>R - S</label>
-                    <input type="number" step="0.1" id="voltRS" placeholder="380" required oninput="evaluateFormValidation()">
-                </div>
-                <div class="form-group">
-                    <label>S - T</label>
-                    <input type="number" step="0.1" id="voltST" placeholder="380" required oninput="evaluateFormValidation()">
-                </div>
-                <div class="form-group">
-                    <label>R - T</label>
-                    <input type="number" step="0.1" id="voltRT" placeholder="380" required oninput="evaluateFormValidation()">
-                </div>
+                <div class="form-group"><label>R - S</label><input type="number" step="0.1" id="voltRS" placeholder="380" required oninput="evaluateFormValidation()"></div>
+                <div class="form-group"><label>S - T</label><input type="number" step="0.1" id="voltST" placeholder="380" required oninput="evaluateFormValidation()"></div>
+                <div class="form-group"><label>R - T</label><input type="number" step="0.1" id="voltRT" placeholder="380" required oninput="evaluateFormValidation()"></div>
             </div>
             <div id="badgeVolt3" class="param-badge"></div>
         </fieldset>
@@ -1002,25 +634,26 @@
             </div>
             <input type="file" id="fotoKamera" accept="image/*" capture="environment" style="display: none;" onchange="handleFileSelect(this)">
             <input type="file" id="fotoGaleri" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
-            
             <div class="file-info" id="fileInfoText">Belum ada foto yang dipilih.</div>
         </div>
-        
+
         <button type="submit" id="btnSubmit">🚀 Simpan ke Server</button>
     </form>
 
-    <div class="action-box">
-        <label>Pilih Bulan Laporan & Riwayat</label>
-        <input type="month" id="filterBulan" onchange="onMonthChange()">
-        <button class="btn-pdf" onclick="printPDF()">🖨️ Cetak / Simpan PDF</button>
-    </div>
-    
-    <h3 class="section-title">KALENDER & RIWAYAT PENGECEKAN PANEL</h3>
+    <h3 class="section-title">KALENDER, LAPORAN &amp; RIWAYAT PENGECEKAN</h3>
 
     <div class="calendar-card" id="calendarCard">
         <div class="cal-top-header">
             <div class="cal-month-title" id="calMonthTitle">📅 Kalender Pengecekan — -</div>
             <div class="cal-stats-line" id="calStatsLine">Sudah dicek: 0 hr • Kelewat: 0 hr • Total: 0 hr</div>
+        </div>
+
+        <div class="cal-report-bar">
+            <div class="form-group">
+                <label for="filterBulan">Pilih Bulan Laporan &amp; Riwayat</label>
+                <input type="month" id="filterBulan" onchange="onMonthChange()">
+            </div>
+            <button type="button" class="btn-pdf" onclick="printPDF()">🖨️ Cetak / Simpan PDF</button>
         </div>
 
         <div class="cal-actions">
@@ -1029,26 +662,16 @@
         </div>
 
         <div class="cal-legend">
-            <span class="legend-item"><span class="legend-dot done"></span> Sudah Dicek</span>
+            <span class="legend-item"><span class="legend-dot"></span> Sudah Dicek</span>
             <span class="legend-item"><span class="legend-box missed"></span> Kelewat Belum Dicek</span>
             <span class="legend-item"><span class="legend-box"></span> Belum Berjalan</span>
         </div>
 
         <div class="cal-weekdays">
-            <div>MIN</div>
-            <div>SEN</div>
-            <div>SEL</div>
-            <div>RAB</div>
-            <div>KAM</div>
-            <div>JUM</div>
-            <div>SAB</div>
+            <div>MIN</div><div>SEN</div><div>SEL</div><div>RAB</div><div>KAM</div><div>JUM</div><div>SAB</div>
         </div>
-
         <div class="cal-grid" id="calGrid"></div>
-
-        <div class="cal-selected-banner" id="calSelectedBanner">
-            📌 Riwayat tanggal: -
-        </div>
+        <div class="cal-selected-banner" id="calSelectedBanner">📌 Riwayat tanggal: -</div>
     </div>
 
     <div id="historyContainer">
@@ -1056,6 +679,7 @@
     </div>
 </div>
 
+<!-- AREA CETAK PDF (TIDAK DIUBAH) -->
 <div id="printArea">
     <h3>RS HERMINA SOLO</h3>
     <h2>LAPORAN PEMERIKSAAN PANEL UTAMA</h2>
@@ -1074,15 +698,9 @@
                 <th rowspan="2" style="width: 6%;">Foto</th>
             </tr>
             <tr>
-                <th>R</th>
-                <th>S</th>
-                <th>T</th>
-                <th class="col-v1-sub">N-R</th>
-                <th class="col-v1-sub">N-S</th>
-                <th class="col-v1-sub">N-T</th>
-                <th class="col-v3-sub">R-S</th>
-                <th class="col-v3-sub">S-T</th>
-                <th class="col-v3-sub">R-T</th>
+                <th>R</th><th>S</th><th>T</th>
+                <th class="col-v1-sub">N-R</th><th class="col-v1-sub">N-S</th><th class="col-v1-sub">N-T</th>
+                <th class="col-v3-sub">R-S</th><th class="col-v3-sub">S-T</th><th class="col-v3-sub">R-T</th>
             </tr>
         </thead>
         <tbody id="printTableBody"></tbody>
@@ -1098,7 +716,6 @@
                 <span class="pill-err">Melebihi Batas</span>
             </div>
         </div>
-
         <div class="print-param-grid">
             <div class="print-param-item">
                 <span class="param-label">1. Suhu Ruangan / Panel (&deg;C)</span>
@@ -1116,72 +733,123 @@
     </div>
 </div>
 
-<div id="imageModal" class="modal">
-    <span class="close-modal" onclick="closeModal()">&times;</span>
+<!-- Modal Detail / Edit / Hapus Riwayat -->
+<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetailModal()">
+    <div class="modal-sheet">
+        <div class="modal-top">
+            <h3 class="modal-title" id="detailModalTitle">Detail Riwayat Panel</h3>
+            <div class="modal-actions-inline">
+                <button type="button" class="icon-btn" id="btnToggleEdit" title="Edit Data" onclick="toggleEditMode()">✏️ Edit</button>
+                <button type="button" class="icon-btn close-btn" title="Tutup" onclick="closeDetailModal()">Tutup</button>
+            </div>
+        </div>
+        <div id="detailModalBody"></div>
+    </div>
+</div>
+
+<!-- Modal Status Google Sheets -->
+<div id="sheetModal" class="modal" onclick="if(event.target===this)closeSheetModal()">
+    <div class="modal-sheet">
+        <div class="modal-top">
+            <h3 class="modal-title">Integrasi Google Sheets (Data2026 &amp; Auto-Bulan)</h3>
+            <button type="button" class="icon-btn close-btn" onclick="closeSheetModal()">Tutup</button>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:0;">
+            Tahun 2026 menggunakan tab <strong>Data2026</strong>; tahun berikutnya otomatis membuat tab bulanan (contoh: <strong>Januari27</strong>, <strong>Februari27</strong>).
+        </p>
+        <div class="form-group">
+            <label>URL Web App Google Apps Script</label>
+            <input type="text" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="row-group">
+            <button type="button" onclick="saveSheetUrlAndSync()">💾 Simpan &amp; Sinkronkan</button>
+            <button type="button" class="btn-secondary" onclick="copyGsCode()">📋 Salin Kode GS</button>
+        </div>
+        <label style="margin-top:14px;">Pratinjau Kode Google Apps Script (Code.gs)</label>
+        <div class="code-preview" id="gsPreview"></div>
+    </div>
+</div>
+
+<!-- Modal Preview Foto -->
+<div id="imageModal" class="modal" onclick="if(event.target===this)closeModal()">
+    <span style="position:fixed;top:14px;right:24px;color:#fff;font-size:36px;cursor:pointer;" onclick="closeModal()">&times;</span>
     <img class="modal-content" id="imgModalPreview">
     <a id="btnDownloadImg" class="btn-download-img" download="Foto_Panel_Hermina.jpg">💾 Simpan Gambar</a>
 </div>
 
 <script>
-    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbx1euOzM6w8t6hiweHgP10X-RCbiG4Mv4L13n_iqQOXNUHrI8n6DuLzH3RRHZ_6_RsP/exec";
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzeotjYpMhgIwvxiLab8v2L469wiMAvV0XdeaHdj2SwY4_V5LP5fWucPrgmVQuEnqew/exec";
+    const STORAGE_URL_KEY = "hermina_panel_gs_url_v3";
+
+    function getScriptUrl() {
+        return (localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_SCRIPT_URL).trim();
+    }
 
     let globalData = [];
     let selectedFile = null;
+    let editPhotoBase64 = "";
+    let editPhotoRemoved = false;
+    let activeRecordIndex = null;
+    let isEditingRecord = false;
 
     const now = new Date();
-    const todayStr = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0') + '-' + now.getDate().toString().padStart(2, '0');
-    const currentMonthStr = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
-
+    const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const currentMonthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     let selectedDateFilter = todayStr;
 
     document.getElementById('tanggal').valueAsDate = now;
-    document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+    document.getElementById('jam').value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     document.getElementById('filterBulan').value = currentMonthStr;
+
+    function setConnectionStatus(state, titleAttr) {
+        const btn = document.getElementById('statusInfo');
+        btn.classList.remove('state-loading', 'state-ok', 'state-err');
+        btn.classList.add(`state-${state}`);
+        btn.title = titleAttr || 'Google Sheets';
+    }
+
+    function openSheetModal() {
+        document.getElementById('sheetUrlInput').value = getScriptUrl();
+        document.getElementById('gsPreview').textContent = GS_SOURCE_CODE;
+        document.getElementById('sheetModal').style.display = 'block';
+    }
+    function closeSheetModal() { document.getElementById('sheetModal').style.display = 'none'; }
+    function saveSheetUrlAndSync() {
+        const val = document.getElementById('sheetUrlInput').value.trim();
+        if (!val) return alert('URL Google Apps Script tidak boleh kosong.');
+        localStorage.setItem(STORAGE_URL_KEY, val);
+        closeSheetModal();
+        loadDataFromServer();
+    }
+    function copyGsCode() {
+        navigator.clipboard?.writeText(GS_SOURCE_CODE);
+        alert('Kode Google Apps Script (Code.gs) berhasil disalin.');
+    }
 
     function formatIndonesianDateLabel(dateStr) {
         if (!dateStr) return '-';
-        const parts = dateStr.split('-').map(Number);
-        if (parts.length !== 3) return dateStr;
-        const d = new Date(parts[0], parts[1] - 1, parts[2]);
-        const formatted = d.toLocaleDateString('id-ID', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric'
+        const [y, m, d] = dateStr.split('-').map(Number);
+        if (!y || !m || !d) return dateStr;
+        const formatted = new Date(y, m - 1, d).toLocaleDateString('id-ID', {
+            weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
         });
         return dateStr === todayStr ? `${formatted} (Hari Ini)` : formatted;
     }
 
     function onMonthChange() {
         const monthStr = document.getElementById('filterBulan').value;
-        if (!monthStr) {
-            selectedDateFilter = null;
-        } else if (monthStr === currentMonthStr) {
-            selectedDateFilter = todayStr;
-        } else {
-            selectedDateFilter = null;
-        }
+        selectedDateFilter = (monthStr === currentMonthStr) ? todayStr : null;
         renderHistory();
     }
-
     function selectCalendarDay(dateStr) {
-        if (selectedDateFilter === dateStr) {
-            selectedDateFilter = null;
-        } else {
-            selectedDateFilter = dateStr;
-        }
+        selectedDateFilter = (selectedDateFilter === dateStr) ? null : dateStr;
         renderHistory();
     }
-
     function goToToday() {
-        const tNow = new Date();
-        const tMonth = tNow.getFullYear() + '-' + (tNow.getMonth() + 1).toString().padStart(2, '0');
-        const tDate = tMonth + '-' + tNow.getDate().toString().padStart(2, '0');
-        document.getElementById('filterBulan').value = tMonth;
-        selectedDateFilter = tDate;
+        document.getElementById('filterBulan').value = currentMonthStr;
+        selectedDateFilter = todayStr;
         renderHistory();
     }
-
     function showAllInMonth() {
         selectedDateFilter = null;
         renderHistory();
@@ -1192,93 +860,48 @@
         const statsEl = document.getElementById('calStatsLine');
         const gridEl = document.getElementById('calGrid');
         const bannerEl = document.getElementById('calSelectedBanner');
-        const btnAllEl = document.getElementById('btnShowAll');
+        document.getElementById('btnShowAll').classList.toggle('active-all', selectedDateFilter === null);
 
-        if (!monthStr) {
-            titleEl.innerText = '📅 Kalender Pengecekan — -';
-            statsEl.innerText = 'Sudah dicek: 0 hr • Kelewat: 0 hr • Total: 0 hr';
-            gridEl.innerHTML = '';
-            bannerEl.innerText = '📌 Riwayat tanggal: Pilih bulan terlebih dahulu';
-            return;
-        }
-
+        if (!monthStr) return;
         const [tahun, bulan] = monthStr.split('-').map(Number);
         const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
         const daysInMonth = new Date(tahun, bulan, 0).getDate();
-        const firstDayOfWeek = new Date(tahun, bulan - 1, 1).getDay(); // 0 = MIN
+        const firstDayOfWeek = new Date(tahun, bulan - 1, 1).getDay();
 
         const countByDate = {};
         monthRecords.forEach(item => {
-            if (!item.tanggal) return;
-            countByDate[item.tanggal] = (countByDate[item.tanggal] || 0) + 1;
+            if (item.tanggal) countByDate[item.tanggal] = (countByDate[item.tanggal] || 0) + 1;
         });
 
-        let checkedDays = 0;
-        let missedDays = 0;
+        let checkedDays = 0, missedDays = 0;
+        let html = '';
+        for (let i = 0; i < firstDayOfWeek; i++) html += `<div class="cal-day-empty"></div>`;
 
         for (let day = 1; day <= daysInMonth; day++) {
-            const dd = day.toString().padStart(2, '0');
-            const mm = bulan.toString().padStart(2, '0');
-            const dStr = `${tahun}-${mm}-${dd}`;
-            const hasCheck = (countByDate[dStr] || 0) > 0;
+            const dStr = `${tahun}-${String(bulan).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const recCount = countByDate[dStr] || 0;
+            const isDone = recCount > 0;
+            const isMissed = !isDone && (monthStr < currentMonthStr || (monthStr === currentMonthStr && dStr < todayStr));
+            if (isDone) checkedDays++; else if (isMissed) missedDays++;
 
-            if (hasCheck) {
-                checkedDays++;
-            } else if (monthStr < currentMonthStr || (monthStr === currentMonthStr && dStr < todayStr)) {
-                missedDays++;
-            }
+            const cls = [
+                'cal-day-btn',
+                isDone ? 'day-done' : (isMissed ? 'day-missed' : ''),
+                dStr === todayStr ? 'day-today' : '',
+                selectedDateFilter === dStr ? 'day-selected' : ''
+            ].filter(Boolean).join(' ');
+
+            const sub = isDone ? (recCount > 1 ? `✓ ${recCount}x` : '✓') : (isMissed ? '!' : '•');
+            html += `<button type="button" class="${cls}" onclick="selectCalendarDay('${dStr}')"><span class="cal-day-num">${day}</span><span class="cal-day-sub">${sub}</span></button>`;
         }
 
         titleEl.innerText = `📅 Kalender Pengecekan — ${namaBulan}`;
         statsEl.innerHTML = `Sudah dicek: <strong>${checkedDays} hr</strong> • Kelewat: <strong>${missedDays} hr</strong> • Total: <strong>${daysInMonth} hr</strong>`;
-
-        btnAllEl.classList.toggle('active-all', selectedDateFilter === null);
-
-        let html = '';
-        for (let i = 0; i < firstDayOfWeek; i++) {
-            html += `<div class="cal-day-empty"></div>`;
-        }
-
-        for (let day = 1; day <= daysInMonth; day++) {
-            const dd = day.toString().padStart(2, '0');
-            const mm = bulan.toString().padStart(2, '0');
-            const dStr = `${tahun}-${mm}-${dd}`;
-            const recCount = countByDate[dStr] || 0;
-            const isDone = recCount > 0;
-            const isMissed = !isDone && (monthStr < currentMonthStr || (monthStr === currentMonthStr && dStr < todayStr));
-            const isToday = dStr === todayStr;
-            const isSelected = selectedDateFilter === dStr;
-
-            let statusClass = '';
-            let subSymbol = '•';
-            if (isDone) {
-                statusClass = 'day-done';
-                subSymbol = recCount > 1 ? `✓ ${recCount}x` : '✓';
-            } else if (isMissed) {
-                statusClass = 'day-missed';
-                subSymbol = '!';
-            }
-
-            const classes = [
-                'cal-day-btn',
-                statusClass,
-                isToday ? 'day-today' : '',
-                isSelected ? 'day-selected' : ''
-            ].filter(Boolean).join(' ');
-
-            html += `
-                <button type="button" class="${classes}" onclick="selectCalendarDay('${dStr}')" title="${dStr}">
-                    <span class="cal-day-num">${day}</span>
-                    <span class="cal-day-sub">${subSymbol}</span>
-                </button>
-            `;
-        }
-
         gridEl.innerHTML = html;
 
         if (selectedDateFilter && selectedDateFilter.startsWith(monthStr)) {
-            const selCount = countByDate[selectedDateFilter] || 0;
-            bannerEl.innerHTML = `📌 Riwayat tanggal: <strong>${formatIndonesianDateLabel(selectedDateFilter)}</strong> • <strong>${selCount}</strong> catatan`;
+            const c = countByDate[selectedDateFilter] || 0;
+            bannerEl.innerHTML = `📌 Riwayat tanggal: <strong>${formatIndonesianDateLabel(selectedDateFilter)}</strong> • <strong>${c}</strong> catatan`;
         } else {
             bannerEl.innerHTML = `📌 Menampilkan seluruh riwayat bulan <strong>${namaBulan}</strong> • <strong>${monthRecords.length}</strong> catatan`;
         }
@@ -1288,125 +911,67 @@
         const nums = [a, b, c].map(Number).filter(n => !isNaN(n));
         if (nums.length < 3) return null;
         const avg = (nums[0] + nums[1] + nums[2]) / 3;
-        if (avg <= 0) return 0;
-        const maxVal = Math.max(...nums);
-        const minVal = Math.min(...nums);
-        return ((maxVal - minVal) / avg) * 100;
+        return avg <= 0 ? 0 : ((Math.max(...nums) - Math.min(...nums)) / avg) * 100;
     }
 
     function analyzeReading(item) {
         const temp = parseFloat(item.suhuRuangan);
-        const nr = parseFloat(item.voltNR);
-        const ns = parseFloat(item.voltNS);
-        const nt = parseFloat(item.voltNT);
-        const rs = parseFloat(item.voltRS);
-        const st = parseFloat(item.voltST);
-        const rt = parseFloat(item.voltRT);
+        const nr = parseFloat(item.voltNR), ns = parseFloat(item.voltNS), nt = parseFloat(item.voltNT);
+        const rs = parseFloat(item.voltRS), st = parseFloat(item.voltST), rt = parseFloat(item.voltRT);
 
-        let tempStatus = 'ok';
-        let tempMsg = '';
+        let tempStatus = 'ok', tempMsg = '';
         if (!isNaN(temp)) {
-            if (temp > 40) {
-                tempStatus = 'err';
-                tempMsg = `Suhu tinggi (${temp} °C > 40 °C) - Risiko overheat panel (PUIL)`;
-            } else if (temp > 35) {
-                tempStatus = 'warn';
-                tempMsg = `Suhu hangat (${temp} °C > 35 °C) - Pantau efek termal panel (PUIL)`;
-            }
+            if (temp > 40) { tempStatus = 'err'; tempMsg = `Suhu tinggi (${temp} °C > 40 °C) - Risiko overheat panel (PUIL)`; }
+            else if (temp > 35) { tempStatus = 'warn'; tempMsg = `Suhu hangat (${temp} °C > 35 °C) - Pantau efek termal panel (PUIL)`; }
         }
 
-        let volt1Status = 'ok';
-        let volt1Msg = '';
-        let v1CellStatus = { nr: 'ok', ns: 'ok', nt: 'ok' };
-        const v1Vals = [
-            { key: 'nr', label: 'N-R', val: nr },
-            { key: 'ns', label: 'N-S', val: ns },
-            { key: 'nt', label: 'N-T', val: nt }
-        ];
-        if (v1Vals.every(v => !isNaN(v.val))) {
+        let volt1Status = 'ok', volt1Msg = '';
+        const v1CellStatus = { nr: 'ok', ns: 'ok', nt: 'ok' };
+        const v1Vals = [{ k: 'nr', l: 'N-R', v: nr }, { k: 'ns', l: 'N-S', v: ns }, { k: 'nt', l: 'N-T', v: nt }];
+        if (v1Vals.every(x => !isNaN(x.v))) {
             const imb1 = calcImbalancePercent(nr, ns, nt);
-            v1Vals.forEach(v => {
-                if (v.val < 198 || v.val > 231) {
-                    v1CellStatus[v.key] = 'err';
-                    volt1Status = 'err';
-                } else if (v.val < 209) {
-                    v1CellStatus[v.key] = 'warn';
-                    if (volt1Status !== 'err') volt1Status = 'warn';
-                }
+            v1Vals.forEach(x => {
+                if (x.v < 198 || x.v > 231) { v1CellStatus[x.k] = 'err'; volt1Status = 'err'; }
+                else if (x.v < 209) { v1CellStatus[x.k] = 'warn'; if (volt1Status !== 'err') volt1Status = 'warn'; }
             });
-
-            const outErr1 = v1Vals.filter(v => v.val < 198 || v.val > 231);
-            const outWarn1 = v1Vals.filter(v => v.val >= 198 && v.val < 209);
-
-            if (outErr1.length > 0) {
-                volt1Msg += `Tegangan 1 fasa di luar batas PUIL 220V [198–231V] (${outErr1.map(v => `${v.label}: ${v.val}V`).join(', ')})`;
-            }
-            if (outWarn1.length > 0) {
-                volt1Msg += `${volt1Msg ? ' • ' : ''}Tegangan 1 fasa di bawah 209V (${outWarn1.map(v => `${v.label}: ${v.val}V`).join(', ')})`;
-            }
-            if (imb1 !== null && imb1 > 5) {
-                if (volt1Status === 'ok') volt1Status = 'warn';
-                volt1Msg += `${volt1Msg ? ' • ' : ''}Selisih 1 fasa ${imb1.toFixed(1)}% (> 5%)`;
-            }
+            const err1 = v1Vals.filter(x => x.v < 198 || x.v > 231);
+            const warn1 = v1Vals.filter(x => x.v >= 198 && x.v < 209);
+            if (err1.length) volt1Msg += `Tegangan 1 fasa di luar batas PUIL 220V [198–231V] (${err1.map(x => `${x.l}: ${x.v}V`).join(', ')})`;
+            if (warn1.length) volt1Msg += `${volt1Msg ? ' • ' : ''}Tegangan 1 fasa di bawah 209V (${warn1.map(x => `${x.l}: ${x.v}V`).join(', ')})`;
+            if (imb1 !== null && imb1 > 5) { if (volt1Status === 'ok') volt1Status = 'warn'; volt1Msg += `${volt1Msg ? ' • ' : ''}Selisih 1 fasa ${imb1.toFixed(1)}% (> 5%)`; }
         }
 
-        let volt3Status = 'ok';
-        let volt3Msg = '';
-        let v3CellStatus = { rs: 'ok', st: 'ok', rt: 'ok' };
-        const v3Vals = [
-            { key: 'rs', label: 'R-S', val: rs },
-            { key: 'st', label: 'S-T', val: st },
-            { key: 'rt', label: 'R-T', val: rt }
-        ];
-        if (v3Vals.every(v => !isNaN(v.val))) {
+        let volt3Status = 'ok', volt3Msg = '';
+        const v3CellStatus = { rs: 'ok', st: 'ok', rt: 'ok' };
+        const v3Vals = [{ k: 'rs', l: 'R-S', v: rs }, { k: 'st', l: 'S-T', v: st }, { k: 'rt', l: 'R-T', v: rt }];
+        if (v3Vals.every(x => !isNaN(x.v))) {
             const imb3 = calcImbalancePercent(rs, st, rt);
-            v3Vals.forEach(v => {
-                if (v.val < 342 || v.val > 399) {
-                    v3CellStatus[v.key] = 'err';
-                    volt3Status = 'err';
-                } else if (v.val < 361) {
-                    v3CellStatus[v.key] = 'warn';
-                    if (volt3Status !== 'err') volt3Status = 'warn';
-                }
+            v3Vals.forEach(x => {
+                if (x.v < 342 || x.v > 399) { v3CellStatus[x.k] = 'err'; volt3Status = 'err'; }
+                else if (x.v < 361) { v3CellStatus[x.k] = 'warn'; if (volt3Status !== 'err') volt3Status = 'warn'; }
             });
-
-            const outErr3 = v3Vals.filter(v => v.val < 342 || v.val > 399);
-            const outWarn3 = v3Vals.filter(v => v.val >= 342 && v.val < 361);
-
-            if (outErr3.length > 0) {
-                volt3Msg += `Tegangan 3 fasa di luar batas PUIL 380V [342–399V] (${outErr3.map(v => `${v.label}: ${v.val}V`).join(', ')})`;
-            }
-            if (outWarn3.length > 0) {
-                volt3Msg += `${volt3Msg ? ' • ' : ''}Tegangan 3 fasa di bawah 361V (${outWarn3.map(v => `${v.label}: ${v.val}V`).join(', ')})`;
-            }
-            if (imb3 !== null && imb3 > 5) {
-                if (volt3Status === 'ok') volt3Status = 'warn';
-                volt3Msg += `${volt3Msg ? ' • ' : ''}Selisih 3 fasa ${imb3.toFixed(1)}% (> 5%)`;
-            }
+            const err3 = v3Vals.filter(x => x.v < 342 || x.v > 399);
+            const warn3 = v3Vals.filter(x => x.v >= 342 && x.v < 361);
+            if (err3.length) volt3Msg += `Tegangan 3 fasa di luar batas PUIL 380V [342–399V] (${err3.map(x => `${x.l}: ${x.v}V`).join(', ')})`;
+            if (warn3.length) volt3Msg += `${volt3Msg ? ' • ' : ''}Tegangan 3 fasa di bawah 361V (${warn3.map(x => `${x.l}: ${x.v}V`).join(', ')})`;
+            if (imb3 !== null && imb3 > 5) { if (volt3Status === 'ok') volt3Status = 'warn'; volt3Msg += `${volt3Msg ? ' • ' : ''}Selisih 3 fasa ${imb3.toFixed(1)}% (> 5%)`; }
         }
 
-        const issues = [];
-        const suggestions = [];
-
+        const issues = [], suggestions = [];
         if (tempMsg) {
             issues.push({ level: tempStatus, text: tempMsg });
-            if (tempStatus === 'err') {
-                suggestions.push('Segera cek sistem pendingin/exhaust ruang panel, bersihkan kisi ventilasi, dan periksa kekencangan terminasi kabel/busbar sesuai PUIL.');
-            } else {
-                suggestions.push('Cek sirkulasi/AC ruang panel, bersihkan debu pada panel, dan pantau suhu terminasi/penghantar secara berkala.');
-            }
+            suggestions.push(tempStatus === 'err'
+                ? 'Segera cek sistem pendingin/exhaust ruang panel, bersihkan kisi ventilasi, dan periksa kekencangan terminasi kabel/busbar sesuai PUIL.'
+                : 'Cek sirkulasi/AC ruang panel, bersihkan debu pada panel, dan pantau suhu terminasi/penghantar secara berkala.');
         }
-
         if (volt1Msg) {
             issues.push({ level: volt1Status, text: volt1Msg });
             suggestions.push('Periksa koneksi netral (N) dan fasa terkait, cek tegangan keluaran panel/trafo 220V menurut PUIL 2020, serta pantau stabilitas suplai.');
         }
-
         if (volt3Msg) {
             issues.push({ level: volt3Status, text: volt3Msg });
             suggestions.push('Periksa suplai tegangan 3 fasa (380V) menurut PUIL 2020, pastikan tidak ada fasa drop/koneksi longgar, dan ukur ulang pada terminal masuk.');
         }
-
         const manualNote = item.keterangan && String(item.keterangan).trim() !== '' ? String(item.keterangan).trim() : '';
         if (manualNote && issues.length === 0) {
             suggestions.push('Tindaklanjuti temuan/keterangan yang dicatat sesuai ketentuan PUIL 2020 dan prosedur pemeliharaan.');
@@ -1416,14 +981,7 @@
         if (issues.some(i => i.level === 'err')) overall = 'err';
         else if (issues.some(i => i.level === 'warn')) overall = 'warn';
 
-        return {
-            overall,
-            tempStatus, tempMsg,
-            volt1Status, volt1Msg, v1CellStatus,
-            volt3Status, volt3Msg, v3CellStatus,
-            issues,
-            suggestions
-        };
+        return { overall, tempStatus, tempMsg, volt1Status, volt1Msg, v1CellStatus, volt3Status, volt3Msg, v3CellStatus, issues, suggestions };
     }
 
     function setInputClass(el, status) {
@@ -1433,84 +991,39 @@
         else if (status === 'warn') el.classList.add('field-warn');
         else el.classList.add('field-ok');
     }
-
     function setBadge(el, status, text) {
-        if (!text) {
-            el.className = 'param-badge';
-            el.innerText = '';
-            return;
-        }
-        el.className = `param-badge show badge-${status}`;
-        el.innerText = text;
+        el.className = text ? `param-badge show badge-${status}` : 'param-badge';
+        el.innerText = text || '';
     }
-
     function evaluateFormValidation() {
         const draft = {
             suhuRuangan: document.getElementById('suhuRuangan').value,
-            voltNR: document.getElementById('voltNR').value,
-            voltNS: document.getElementById('voltNS').value,
-            voltNT: document.getElementById('voltNT').value,
-            voltRS: document.getElementById('voltRS').value,
-            voltST: document.getElementById('voltST').value,
-            voltRT: document.getElementById('voltRT').value
+            voltNR: document.getElementById('voltNR').value, voltNS: document.getElementById('voltNS').value, voltNT: document.getElementById('voltNT').value,
+            voltRS: document.getElementById('voltRS').value, voltST: document.getElementById('voltST').value, voltRT: document.getElementById('voltRT').value
         };
-
         const res = analyzeReading(draft);
-
         const suhuEl = document.getElementById('suhuRuangan');
         setInputClass(suhuEl, suhuEl.value !== '' ? res.tempStatus : 'ok');
-        setBadge(
-            document.getElementById('badgeSuhu'),
-            res.tempStatus,
-            res.tempMsg ? (res.tempStatus === 'err' ? '🚨 ' : '⚠️ ') + res.tempMsg : ''
-        );
+        setBadge(document.getElementById('badgeSuhu'), res.tempStatus, res.tempMsg ? (res.tempStatus === 'err' ? '🚨 ' : '⚠️ ') + res.tempMsg : '');
 
-        const nrEl = document.getElementById('voltNR');
-        const nsEl = document.getElementById('voltNS');
-        const ntEl = document.getElementById('voltNT');
-        setInputClass(nrEl, res.v1CellStatus.nr);
-        setInputClass(nsEl, res.v1CellStatus.ns);
-        setInputClass(ntEl, res.v1CellStatus.nt);
-        setBadge(
-            document.getElementById('badgeVolt1'),
-            res.volt1Status,
-            res.volt1Msg ? (res.volt1Status === 'err' ? '🚨 ' : '⚠️ ') + res.volt1Msg : ''
-        );
+        setInputClass(document.getElementById('voltNR'), res.v1CellStatus.nr);
+        setInputClass(document.getElementById('voltNS'), res.v1CellStatus.ns);
+        setInputClass(document.getElementById('voltNT'), res.v1CellStatus.nt);
+        setBadge(document.getElementById('badgeVolt1'), res.volt1Status, res.volt1Msg ? (res.volt1Status === 'err' ? '🚨 ' : '⚠️ ') + res.volt1Msg : '');
 
-        const rsEl = document.getElementById('voltRS');
-        const stEl = document.getElementById('voltST');
-        const rtEl = document.getElementById('voltRT');
-        setInputClass(rsEl, res.v3CellStatus.rs);
-        setInputClass(stEl, res.v3CellStatus.st);
-        setInputClass(rtEl, res.v3CellStatus.rt);
-        setBadge(
-            document.getElementById('badgeVolt3'),
-            res.volt3Status,
-            res.volt3Msg ? (res.volt3Status === 'err' ? '🚨 ' : '⚠️ ') + res.volt3Msg : ''
-        );
-
+        setInputClass(document.getElementById('voltRS'), res.v3CellStatus.rs);
+        setInputClass(document.getElementById('voltST'), res.v3CellStatus.st);
+        setInputClass(document.getElementById('voltRT'), res.v3CellStatus.rt);
+        setBadge(document.getElementById('badgeVolt3'), res.volt3Status, res.volt3Msg ? (res.volt3Status === 'err' ? '🚨 ' : '⚠️ ') + res.volt3Msg : '');
         return res;
     }
-
     function clearFormValidation() {
-        document.querySelectorAll('#formPanel input').forEach(inp => {
-            inp.classList.remove('field-warn', 'field-err', 'field-ok');
-        });
-        ['badgeSuhu', 'badgeVolt1', 'badgeVolt3'].forEach(id => {
-            const el = document.getElementById(id);
-            el.className = 'param-badge';
-            el.innerText = '';
-        });
+        document.querySelectorAll('#formPanel input').forEach(inp => inp.classList.remove('field-warn', 'field-err', 'field-ok'));
+        ['badgeSuhu', 'badgeVolt1', 'badgeVolt3'].forEach(id => setBadge(document.getElementById(id), 'ok', ''));
     }
 
-    function triggerCamera() {
-        document.getElementById('fotoKamera').click();
-    }
-
-    function triggerGallery() {
-        document.getElementById('fotoGaleri').click();
-    }
-
+    function triggerCamera() { document.getElementById('fotoKamera').click(); }
+    function triggerGallery() { document.getElementById('fotoGaleri').click(); }
     function handleFileSelect(input) {
         if (input.files && input.files[0]) {
             selectedFile = input.files[0];
@@ -1519,18 +1032,17 @@
         }
     }
 
-    function getBase64Image(file, callback) {
+    function compressImageFile(file, callback) {
         if (!file) return callback("");
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = e => {
             const img = new Image();
-            img.onload = function() {
+            img.onload = () => {
                 const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-                canvas.width = 300; 
-                canvas.height = (img.height / img.width) * 300;
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                callback(canvas.toDataURL('image/jpeg', 0.5));
+                canvas.width = 480;
+                canvas.height = (img.height / img.width) * 480;
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                callback(canvas.toDataURL('image/jpeg', 0.6));
             };
             img.src = e.target.result;
         };
@@ -1538,198 +1050,373 @@
     }
 
     function cekStatusHariIni() {
-        const isCheckedToday = globalData.some(item => item.tanggal === todayStr);
-        const indikator = document.getElementById('indikatorHariIni');
-
-        if (isCheckedToday) {
-            indikator.className = 'status-hari-ini status-sudah';
-            indikator.innerHTML = '✅ <strong>MANTAP!</strong> Pengecekan hari ini SUDAH dilakukan.';
-        } else {
-            indikator.className = 'status-hari-ini status-belum';
-            indikator.innerHTML = '⚠️ <strong>PERHATIAN:</strong> Pengecekan hari ini BELUM dilakukan!';
-        }
+        const ok = globalData.some(item => item.tanggal === todayStr);
+        const el = document.getElementById('indikatorHariIni');
+        el.className = `status-hari-ini ${ok ? 'status-sudah' : 'status-belum'}`;
+        el.innerHTML = ok
+            ? '✅ <strong>MANTAP!</strong> Pengecekan hari ini SUDAH dilakukan.'
+            : '⚠️ <strong>PERHATIAN:</strong> Pengecekan hari ini BELUM dilakukan!';
     }
 
     function loadDataFromServer() {
+        const url = getScriptUrl();
         renderCalendar(document.getElementById('filterBulan').value, []);
-        if(!URL_GOOGLE_SCRIPT || URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
-            document.getElementById('statusInfo').innerText = "⚠️ URL Google Script Belum Dimasukkan!";
-            document.getElementById('statusInfo').style.color = "#dc2626";
-            document.getElementById('statusInfo').style.background = "#fef2f2";
-            document.getElementById('statusInfo').style.borderColor = "#fecaca";
+        setConnectionStatus('loading', 'Google Sheets: Memuat data...');
+
+        if (!url || url === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
+            setConnectionStatus('err', 'Google Sheets: URL belum diatur');
             return;
         }
 
-        fetch(URL_GOOGLE_SCRIPT)
-            .then(response => response.json())
+        fetch(`${url}?t=${Date.now()}`)
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
             .then(data => {
-                globalData = Array.isArray(data) ? data : [];
+                const rows = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
+                globalData = rows.map((item, idx) => ({ ...item, _clientId: item._clientId || `${item._sheet || 's'}_${item._row || idx}` }));
                 renderHistory();
                 cekStatusHariIni();
-                document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
+                setConnectionStatus('ok', `Google Sheets: Tersambung (${globalData.length} data)`);
             })
-            .catch(error => {
-                console.error('Error fetching data:', error);
-                document.getElementById('statusInfo').innerText = "❌ Gagal memuat data. Cek koneksi internet.";
-                document.getElementById('statusInfo').style.color = "#dc2626";
-                document.getElementById('statusInfo').style.background = "#fef2f2";
-                document.getElementById('statusInfo').style.borderColor = "#fecaca";
-                document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Tidak ada data yang dapat ditampilkan.</p>';
+            .catch(err => {
+                console.error(err);
+                setConnectionStatus('err', 'Google Sheets: Gagal terhubung');
+                document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Gagal memuat riwayat. Klik indikator Google Sheets di atas untuk cek koneksi.</p>';
             });
-    }
-
-    function openModal(imgSrc, tanggal, jam) {
-        const modal = document.getElementById("imageModal");
-        const modalImg = document.getElementById("imgModalPreview");
-        const downloadBtn = document.getElementById("btnDownloadImg");
-        
-        modal.style.display = "block";
-        modalImg.src = imgSrc;
-        downloadBtn.href = imgSrc;
-        downloadBtn.download = `Foto_Panel_${tanggal}_${jam}.jpg`;
-    }
-
-    function closeModal() {
-        document.getElementById("imageModal").style.display = "none";
-    }
-
-    window.onclick = function(event) {
-        const modal = document.getElementById("imageModal");
-        if (event.target === modal) {
-            modal.style.display = "none";
-        }
     }
 
     function renderHistory() {
         const container = document.getElementById('historyContainer');
         container.innerHTML = '';
-        
-        const filterBulan = document.getElementById('filterBulan').value;
-        const monthData = globalData.filter(item => item.tanggal && item.tanggal.startsWith(filterBulan));
 
+        const filterBulan = document.getElementById('filterBulan').value;
+        const monthData = globalData.filter(item => item.tanggal && String(item.tanggal).startsWith(filterBulan));
         renderCalendar(filterBulan, monthData);
 
         const targetData = (selectedDateFilter && selectedDateFilter.startsWith(filterBulan))
             ? monthData.filter(item => item.tanggal === selectedDateFilter)
             : monthData;
-        
-        const sortedData = [...targetData].sort((a, b) => {
-            const dateTimeA = new Date(`${a.tanggal} ${a.jam || '00:00'}`);
-            const dateTimeB = new Date(`${b.tanggal} ${b.jam || '00:00'}`);
-            return dateTimeB - dateTimeA;
-        });
-        
-        if(sortedData.length === 0) {
-            const emptyMsg = (selectedDateFilter && selectedDateFilter.startsWith(filterBulan))
+
+        const sortedData = [...targetData].sort((a, b) => new Date(`${b.tanggal} ${b.jam || '00:00'}`) - new Date(`${a.tanggal} ${a.jam || '00:00'}`));
+        if (sortedData.length === 0) {
+            container.innerHTML = `<p class="loading-text">${selectedDateFilter && selectedDateFilter.startsWith(filterBulan)
                 ? `Tidak ada riwayat pengecekan pada tanggal ${selectedDateFilter}.`
-                : 'Tidak ada riwayat pengecekan pada bulan tersebut.';
-            container.innerHTML = `<p class="loading-text">${emptyMsg}</p>`;
+                : 'Tidak ada riwayat pengecekan pada bulan tersebut.'}</p>`;
             return;
         }
 
         sortedData.forEach(item => {
+            const globalIdx = globalData.findIndex(g => g._clientId === item._clientId);
             const analysis = analyzeReading(item);
-            const infoKendala = item.keterangan ? `<div class="kendala-text">📝 <strong>Keterangan:</strong> ${item.keterangan}</div>` : '';
-
-            let anomalyHtml = '';
-            if (analysis.issues.length > 0) {
-                const isWarnOnly = analysis.overall === 'warn';
-                anomalyHtml = `
-                    <div class="anomaly-box ${isWarnOnly ? 'warn-only' : ''}">
-                        ${isWarnOnly ? '⚠️' : '🚨'} <strong>Indikasi Parameter:</strong>
-                        <ul style="margin: 6px 0 0 18px; padding: 0;">
-                            ${analysis.issues.map(i => `<li>${i.text}</li>`).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
-
-            let suggestionHtml = '';
-            if (analysis.suggestions.length > 0) {
-                suggestionHtml = `
-                    <div class="suggestion-box">
-                        💡 <strong>Saran Penanganan:</strong>
-                        <ul style="margin: 6px 0 0 18px; padding: 0;">
-                            ${analysis.suggestions.map(s => `<li>${s}</li>`).join('')}
-                        </ul>
-                    </div>
-                `;
-            }
-
-            const tempRowClass = analysis.tempStatus === 'err' ? 'row-err' : (analysis.tempStatus === 'warn' ? 'row-warn' : '');
-            const tempTag = analysis.tempStatus === 'err' ? '<span>🚨 Panas Tinggi</span>' : (analysis.tempStatus === 'warn' ? '<span>⚠️ Hangat</span>' : '');
-
-            const v1TitleClass = analysis.volt1Status === 'err' ? 'title-err' : (analysis.volt1Status === 'warn' ? 'title-warn' : '');
-            const v3TitleClass = analysis.volt3Status === 'err' ? 'title-err' : (analysis.volt3Status === 'warn' ? 'title-warn' : '');
+            const noteText = item.keterangan && String(item.keterangan).trim() !== ''
+                ? `📝 ${String(item.keterangan).trim()}`
+                : '✅ Kondisi baik dan aman';
 
             container.innerHTML += `
-                <div class="history-card ${analysis.overall !== 'ok' ? 'card-alert' : ''}">
-                    <div class="history-header">
-                        <span>📅 ${item.tanggal}</span>
-                        <span>⏰ ${item.jam} WIB</span>
+                <button type="button" class="history-trigger-card ${analysis.overall !== 'ok' ? 'card-alert' : ''}" onclick="openDetailModal(${globalIdx})">
+                    <div>
+                        <div style="font-weight:700;color:var(--primary);font-size:14px;">📅 ${item.tanggal} • ⏰ ${item.jam || '-'} WIB</div>
+                        <div class="trigger-meta">Suhu: <strong>${item.suhuRuangan} °C</strong> • Beban RST: <strong>${item.bebanR}/${item.bebanS}/${item.bebanT} A</strong> • ${noteText}</div>
                     </div>
-                    
-                    <div class="history-details">
-                        <div class="detail-row ${tempRowClass}">
-                            <span><strong>Suhu Ruangan/Panel:</strong> ${item.suhuRuangan} °C</span>
-                            ${tempTag}
-                        </div>
-                        
-                        <div class="detail-group">
-                            <div class="group-title">Beban Listrik (A)</div>
-                            <div class="group-grid">
-                                <div><span>R</span><strong>${item.bebanR}</strong></div>
-                                <div><span>S</span><strong>${item.bebanS}</strong></div>
-                                <div><span>T</span><strong>${item.bebanT}</strong></div>
-                            </div>
-                        </div>
-
-                        <div class="detail-group">
-                            <div class="group-title ${v1TitleClass}">Tegangan 1 Fasa (V)</div>
-                            <div class="group-grid">
-                                <div class="${analysis.v1CellStatus.nr === 'err' ? 'cell-err' : (analysis.v1CellStatus.nr === 'warn' ? 'cell-warn' : '')}"><span>N-R</span><strong>${item.voltNR}</strong></div>
-                                <div class="${analysis.v1CellStatus.ns === 'err' ? 'cell-err' : (analysis.v1CellStatus.ns === 'warn' ? 'cell-warn' : '')}"><span>N-S</span><strong>${item.voltNS}</strong></div>
-                                <div class="${analysis.v1CellStatus.nt === 'err' ? 'cell-err' : (analysis.v1CellStatus.nt === 'warn' ? 'cell-warn' : '')}"><span>N-T</span><strong>${item.voltNT}</strong></div>
-                            </div>
-                        </div>
-
-                        <div class="detail-group">
-                            <div class="group-title ${v3TitleClass}">Tegangan 3 Fasa (V)</div>
-                            <div class="group-grid">
-                                <div class="${analysis.v3CellStatus.rs === 'err' ? 'cell-err' : (analysis.v3CellStatus.rs === 'warn' ? 'cell-warn' : '')}"><span>R-S</span><strong>${item.voltRS}</strong></div>
-                                <div class="${analysis.v3CellStatus.st === 'err' ? 'cell-err' : (analysis.v3CellStatus.st === 'warn' ? 'cell-warn' : '')}"><span>S-T</span><strong>${item.voltST}</strong></div>
-                                <div class="${analysis.v3CellStatus.rt === 'err' ? 'cell-err' : (analysis.v3CellStatus.rt === 'warn' ? 'cell-warn' : '')}"><span>R-T</span><strong>${item.voltRT}</strong></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    ${anomalyHtml}
-                    ${suggestionHtml}
-                    ${infoKendala}
-                    ${item.foto ? `<img src="${item.foto}" alt="Bukti Foto" onclick="openModal('${item.foto}', '${item.tanggal}', '${item.jam}')" title="Klik untuk memperbesar / simpan">` : ''}
-                </div>
+                    <span class="trigger-cta">Lihat Detail</span>
+                </button>
             `;
+        });
+    }
+
+    function openDetailModal(globalIdx) {
+        if (globalIdx < 0 || !globalData[globalIdx]) return;
+        activeRecordIndex = globalIdx;
+        isEditingRecord = false;
+        editPhotoBase64 = "";
+        editPhotoRemoved = false;
+        renderDetailModalContent();
+        document.getElementById('detailModal').style.display = 'block';
+    }
+    function closeDetailModal() {
+        document.getElementById('detailModal').style.display = 'none';
+        activeRecordIndex = null;
+        isEditingRecord = false;
+        editPhotoBase64 = "";
+        editPhotoRemoved = false;
+    }
+    function toggleEditMode() {
+        const item = globalData[activeRecordIndex];
+        isEditingRecord = !isEditingRecord;
+        if (isEditingRecord && item) {
+            editPhotoBase64 = item.foto || "";
+            editPhotoRemoved = false;
+        }
+        renderDetailModalContent();
+    }
+
+    function handleEditPhotoSelect(input) {
+        if (!input.files || !input.files[0]) return;
+        compressImageFile(input.files[0], base64 => {
+            editPhotoBase64 = base64;
+            editPhotoRemoved = false;
+            const img = document.getElementById('editPhotoPreview');
+            if (img) {
+                img.src = base64;
+                img.style.display = 'block';
+            }
+            const info = document.getElementById('editPhotoInfo');
+            if (info) info.innerText = '✔️ Foto baru siap disimpan.';
+        });
+    }
+
+    function removeEditPhoto() {
+        editPhotoBase64 = "";
+        editPhotoRemoved = true;
+        const img = document.getElementById('editPhotoPreview');
+        if (img) {
+            img.src = '';
+            img.style.display = 'none';
+        }
+        const info = document.getElementById('editPhotoInfo');
+        if (info) info.innerText = '🗑️ Foto akan dihapus saat disimpan.';
+    }
+
+    function renderDetailModalContent() {
+        const item = globalData[activeRecordIndex];
+        if (!item) return;
+
+        document.getElementById('detailModalTitle').innerText = isEditingRecord
+            ? 'Edit Riwayat Panel'
+            : 'Detail Riwayat Panel';
+        document.getElementById('btnToggleEdit').innerText = isEditingRecord ? '👁️ Detail' : '✏️ Edit';
+
+        const body = document.getElementById('detailModalBody');
+
+        if (isEditingRecord) {
+            const previewSrc = editPhotoRemoved ? '' : (editPhotoBase64 || item.foto || '');
+            body.innerHTML = `
+                <form id="editRecordForm" onsubmit="submitEditRecord(event)">
+                    <div class="row-group">
+                        <div class="form-group"><label>Tanggal</label><input type="date" id="edTanggal" value="${item.tanggal || ''}" required></div>
+                        <div class="form-group"><label>Jam</label><input type="time" id="edJam" value="${item.jam || ''}" required></div>
+                    </div>
+                    <div class="form-group"><label>Suhu (°C)</label><input type="number" step="0.1" id="edSuhu" value="${item.suhuRuangan ?? ''}" required></div>
+                    <div class="row-group">
+                        <div class="form-group"><label>Beban R</label><input type="number" step="0.1" id="edBebanR" value="${item.bebanR ?? ''}" required></div>
+                        <div class="form-group"><label>Beban S</label><input type="number" step="0.1" id="edBebanS" value="${item.bebanS ?? ''}" required></div>
+                        <div class="form-group"><label>Beban T</label><input type="number" step="0.1" id="edBebanT" value="${item.bebanT ?? ''}" required></div>
+                    </div>
+                    <div class="row-group">
+                        <div class="form-group"><label>V 1-F N-R</label><input type="number" step="0.1" id="edVoltNR" value="${item.voltNR ?? ''}" required></div>
+                        <div class="form-group"><label>V 1-F N-S</label><input type="number" step="0.1" id="edVoltNS" value="${item.voltNS ?? ''}" required></div>
+                        <div class="form-group"><label>V 1-F N-T</label><input type="number" step="0.1" id="edVoltNT" value="${item.voltNT ?? ''}" required></div>
+                    </div>
+                    <div class="row-group">
+                        <div class="form-group"><label>V 3-F R-S</label><input type="number" step="0.1" id="edVoltRS" value="${item.voltRS ?? ''}" required></div>
+                        <div class="form-group"><label>V 3-F S-T</label><input type="number" step="0.1" id="edVoltST" value="${item.voltST ?? ''}" required></div>
+                        <div class="form-group"><label>V 3-F R-T</label><input type="number" step="0.1" id="edVoltRT" value="${item.voltRT ?? ''}" required></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Keterangan / Catatan</label>
+                        <textarea id="edKeterangan" rows="3" placeholder="Kosongkan jika kondisi baik dan aman">${item.keterangan || ''}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Bukti Foto Panel</label>
+                        <img id="editPhotoPreview" class="edit-photo-preview" src="${previewSrc}" alt="Preview Foto" style="${previewSrc ? '' : 'display:none;'}">
+                        <div class="photo-options">
+                            <button type="button" class="btn-photo-opt" onclick="document.getElementById('editFotoCamera').click()">📸 Ganti Foto (Kamera)</button>
+                            <button type="button" class="btn-photo-opt" onclick="document.getElementById('editFotoGallery').click()">🖼️ Ganti Foto (Galeri)</button>
+                            <button type="button" class="btn-photo-opt" onclick="removeEditPhoto()">🗑️ Hapus Foto</button>
+                        </div>
+                        <input type="file" id="editFotoCamera" accept="image/*" capture="environment" style="display:none;" onchange="handleEditPhotoSelect(this)">
+                        <input type="file" id="editFotoGallery" accept="image/*" style="display:none;" onchange="handleEditPhotoSelect(this)">
+                        <div class="file-info" id="editPhotoInfo">${previewSrc ? 'Foto saat ini ditampilkan.' : 'Tidak ada foto.'}</div>
+                    </div>
+                    <div class="edit-footer-actions">
+                        <button type="button" class="btn-delete" onclick="deleteCurrentRecord()">🗑️ Hapus Data</button>
+                        <button type="submit" class="btn-save-edit" id="btnSaveEdit">💾 Simpan Perubahan</button>
+                    </div>
+                </form>
+            `;
+            return;
+        }
+
+        const analysis = analyzeReading(item);
+        const totalBeban = (
+            (parseFloat(item.bebanR) || 0) +
+            (parseFloat(item.bebanS) || 0) +
+            (parseFloat(item.bebanT) || 0)
+        ).toFixed(1);
+
+        const hasNote = item.keterangan && String(item.keterangan).trim() !== '';
+        const noteHtml = hasNote
+            ? `<div class="kendala-text">📝 <strong>Catatan:</strong> ${String(item.keterangan).trim()}</div>`
+            : `<div class="status-note-ok">✅ Kondisi baik dan aman</div>`;
+
+        const anomalyHtml = analysis.issues.length
+            ? `<div class="anomaly-box ${analysis.overall === 'warn' ? 'warn-only' : ''}"><strong>Indikasi Parameter:</strong><ul style="margin:6px 0 0 18px;padding:0;">${analysis.issues.map(i => `<li>${i.text}</li>`).join('')}</ul></div>`
+            : '';
+        const suggestionHtml = analysis.suggestions.length
+            ? `<div class="suggestion-box">💡 <strong>Saran Penanganan:</strong><ul style="margin:6px 0 0 18px;padding:0;">${analysis.suggestions.map(s => `<li>${s}</li>`).join('')}</ul></div>`
+            : '';
+
+        const v1Class = analysis.volt1Status === 'err' ? 'title-err' : (analysis.volt1Status === 'warn' ? 'title-warn' : '');
+        const v3Class = analysis.volt3Status === 'err' ? 'title-err' : (analysis.volt3Status === 'warn' ? 'title-warn' : '');
+
+        body.innerHTML = `
+            <div class="detail-chips">
+                <span class="detail-chip">📅 ${item.tanggal || '-'}</span>
+                <span class="detail-chip">⏰ ${item.jam || '-'} WIB</span>
+            </div>
+
+            <div class="detail-kpi-grid">
+                <div class="detail-kpi-card">
+                    <div class="kpi-label">Suhu Ruangan / Panel</div>
+                    <div class="kpi-val">${item.suhuRuangan} °C</div>
+                </div>
+                <div class="detail-kpi-card">
+                    <div class="kpi-label">Total Beban (R+S+T)</div>
+                    <div class="kpi-val">${totalBeban} A</div>
+                </div>
+            </div>
+
+            <div class="detail-group">
+                <div class="group-hdr">
+                    <span class="hdr-left">Beban Listrik (A)</span>
+                </div>
+                <div class="group-grid">
+                    <div><span>R</span><strong>${item.bebanR}</strong></div>
+                    <div><span>S</span><strong>${item.bebanS}</strong></div>
+                    <div><span>T</span><strong>${item.bebanT}</strong></div>
+                </div>
+            </div>
+
+            <div class="detail-group">
+                <div class="group-hdr ${v1Class}">
+                    <span class="hdr-left">Tegangan 1 Fasa (V)</span>
+                    <span class="hdr-right">Nominal 220V • PLN 198–231V</span>
+                </div>
+                <div class="group-grid">
+                    <div><span>N-R</span><strong>${item.voltNR}</strong></div>
+                    <div><span>N-S</span><strong>${item.voltNS}</strong></div>
+                    <div><span>N-T</span><strong>${item.voltNT}</strong></div>
+                </div>
+            </div>
+
+            <div class="detail-group">
+                <div class="group-hdr ${v3Class}">
+                    <span class="hdr-left">Tegangan 3 Fasa (V)</span>
+                    <span class="hdr-right">Nominal 380V • PLN 342–399V</span>
+                </div>
+                <div class="group-grid">
+                    <div><span>R-S</span><strong>${item.voltRS}</strong></div>
+                    <div><span>S-T</span><strong>${item.voltST}</strong></div>
+                    <div><span>R-T</span><strong>${item.voltRT}</strong></div>
+                </div>
+            </div>
+
+            ${noteHtml}
+            ${anomalyHtml}
+            ${suggestionHtml}
+
+            ${item.foto ? `
+                <div class="detail-photo-box">
+                    <div class="detail-photo-caption">📷 Bukti Foto Panel (klik untuk perbesar)</div>
+                    <img class="detail-photo" src="${item.foto}" alt="Bukti Foto" onclick="openModal('${item.foto}', '${item.tanggal}', '${item.jam}')">
+                </div>
+            ` : ''}
+        `;
+    }
+
+    function sendMutationToSheet(payload, onDone) {
+        const url = getScriptUrl();
+        setConnectionStatus('loading', 'Google Sheets: Menyinkronkan...');
+        fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            setTimeout(() => {
+                loadDataFromServer();
+                if (typeof onDone === 'function') onDone();
+            }, 1800);
+        })
+        .catch(() => {
+            setConnectionStatus('err', 'Google Sheets: Gagal menyinkronkan');
+            alert('Gagal mengirim perubahan. Periksa koneksi internet.');
+        });
+    }
+
+    function submitEditRecord(e) {
+        e.preventDefault();
+        const current = globalData[activeRecordIndex];
+        if (!current) return;
+
+        const btn = document.getElementById('btnSaveEdit');
+        btn.disabled = true;
+        btn.innerText = '⏳ Menyimpan...';
+
+        const finalPhoto = editPhotoRemoved ? '' : (editPhotoBase64 || current.foto || '');
+
+        const updated = {
+            action: 'update',
+            targetSheet: current._sheet || '',
+            targetRow: current._row || '',
+            originalTanggal: current.tanggal,
+            originalJam: current.jam,
+            tanggal: document.getElementById('edTanggal').value,
+            jam: document.getElementById('edJam').value,
+            suhuRuangan: document.getElementById('edSuhu').value,
+            bebanR: document.getElementById('edBebanR').value,
+            bebanS: document.getElementById('edBebanS').value,
+            bebanT: document.getElementById('edBebanT').value,
+            voltNR: document.getElementById('edVoltNR').value,
+            voltNS: document.getElementById('edVoltNS').value,
+            voltNT: document.getElementById('edVoltNT').value,
+            voltRS: document.getElementById('edVoltRS').value,
+            voltST: document.getElementById('edVoltST').value,
+            voltRT: document.getElementById('edVoltRT').value,
+            keterangan: document.getElementById('edKeterangan').value,
+            foto: finalPhoto
+        };
+
+        sendMutationToSheet(updated, () => {
+            closeDetailModal();
+            alert('Data & foto berhasil diperbarui dan disinkronkan ke Sheet.');
+        });
+    }
+
+    function deleteCurrentRecord() {
+        const current = globalData[activeRecordIndex];
+        if (!current) return;
+        if (!confirm(`Hapus data pengecekan tanggal ${current.tanggal} (${current.jam || '-'}) dari Google Sheets?`)) return;
+
+        sendMutationToSheet({
+            action: 'delete',
+            targetSheet: current._sheet || '',
+            targetRow: current._row || '',
+            tanggal: current.tanggal,
+            jam: current.jam
+        }, () => {
+            closeDetailModal();
+            alert('Data berhasil dihapus dari Sheet.');
         });
     }
 
     document.getElementById('formPanel').addEventListener('submit', function(e) {
         e.preventDefault();
-
         const validation = evaluateFormValidation();
         if (validation.issues.length > 0) {
             const summaryText = validation.issues.map(i => `- ${i.text}`).join('\n');
-            const proceed = confirm(
-                `Terdeteksi parameter di luar batas acuan PUIL 2020:\n\n${summaryText}\n\nApakah Anda tetap ingin menyimpan data ini ke server?`
-            );
-            if (!proceed) return;
+            if (!confirm(`Terdeteksi parameter di luar batas acuan PUIL 2020:\n\n${summaryText}\n\nTetap simpan data ini?`)) return;
         }
-        
+
         const btn = document.getElementById('btnSubmit');
         btn.innerText = "⏳ Sedang mengirim...";
         btn.disabled = true;
 
-        getBase64Image(selectedFile, function(base64Foto) {
-            const data = {
+        compressImageFile(selectedFile, function(base64Foto) {
+            const payload = {
+                action: 'create',
                 tanggal: document.getElementById('tanggal').value,
                 jam: document.getElementById('jam').value,
                 suhuRuangan: document.getElementById('suhuRuangan').value,
@@ -1746,33 +1433,28 @@
                 foto: base64Foto
             };
 
-            fetch(URL_GOOGLE_SCRIPT, {
-                method: 'POST',
-                mode: 'no-cors',
-                body: JSON.stringify(data)
-            })
-            .then(() => {
-                alert('Berhasil! Data tersimpan di server.');
+            sendMutationToSheet(payload, () => {
+                alert('Berhasil! Data tersimpan di Google Sheets.');
                 document.getElementById('formPanel').reset();
                 document.getElementById('tanggal').valueAsDate = new Date();
                 clearFormValidation();
                 selectedFile = null;
                 document.getElementById('fileInfoText').innerText = "Belum ada foto yang dipilih.";
                 document.getElementById('fileInfoText').style.color = "var(--text-muted)";
-                
-                btn.innerText = "🚀 Simpan ke Server";
-                btn.disabled = false;
-                
-                document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Memperbarui riwayat dari server...</p>';
-                setTimeout(loadDataFromServer, 2000); 
-            })
-            .catch(error => {
-                alert('Gagal mengirim data. Pastikan ada sinyal internet.');
                 btn.innerText = "🚀 Simpan ke Server";
                 btn.disabled = false;
             });
         });
     });
+
+    function openModal(imgSrc, tanggal, jam) {
+        document.getElementById("imageModal").style.display = "block";
+        document.getElementById("imgModalPreview").src = imgSrc;
+        const dl = document.getElementById("btnDownloadImg");
+        dl.href = imgSrc;
+        dl.download = `Foto_Panel_${tanggal}_${jam}.jpg`;
+    }
+    function closeModal() { document.getElementById("imageModal").style.display = "none"; }
 
     function cellClassWithGroup(status, groupClass) {
         if (status === 'err') return 'pdf-err';
@@ -1781,98 +1463,256 @@
     }
 
     function printPDF() {
-        const filterBulan = document.getElementById('filterBulan').value; 
-        
-        if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
-        
+        const filterBulan = document.getElementById('filterBulan').value;
+        if (!filterBulan) return alert('Pilih bulan terlebih dahulu!');
         const [tahun, bulan] = filterBulan.split('-');
         const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
         document.getElementById('printSubtitle').innerText = `Periode: ${namaBulan}`;
 
         const tbody = document.getElementById('printTableBody');
         tbody.innerHTML = '';
-
         const daysInMonth = new Date(tahun, bulan, 0).getDate();
 
         for (let i = 1; i <= daysInMonth; i++) {
-            const dayStr = i.toString().padStart(2, '0');
-            const dateStr = `${tahun}-${bulan}-${dayStr}`;
-            
+            const dateStr = `${tahun}-${bulan}-${String(i).padStart(2, '0')}`;
             const dataForDay = globalData.filter(item => item.tanggal === dateStr);
-            
             if (dataForDay.length > 0) {
                 dataForDay.sort((a, b) => (a.jam || "00:00").localeCompare(b.jam || "00:00"));
-
                 dataForDay.forEach(item => {
                     const analysis = analyzeReading(item);
-                    let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
-
+                    const imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
                     const hasManualNote = item.keterangan && String(item.keterangan).trim() !== '';
                     const hasIssue = analysis.issues.length > 0;
-
-                    let baseNote = '';
-                    if (hasManualNote) {
-                        baseNote = String(item.keterangan).trim();
-                    } else if (!hasIssue) {
-                        baseNote = 'Kondisi baik dan aman';
-                    }
-
-                    const anomalyNote = hasIssue
-                        ? `${baseNote ? '<br>' : ''}<strong>[Kendala: ${analysis.issues.map(x => x.text).join('; ')}]</strong>`
-                        : '';
-
-                    const saranNote = analysis.suggestions.length > 0
-                        ? `<span class="pdf-saran"><strong>Saran:</strong> ${analysis.suggestions.join(' ')}</span>`
-                        : '';
-
-                    const kendalaTeks = `${baseNote}${anomalyNote}${saranNote}`;
+                    const baseNote = hasManualNote ? String(item.keterangan).trim() : (!hasIssue ? 'Kondisi baik dan aman' : '');
+                    const anomalyNote = hasIssue ? `${baseNote ? '<br>' : ''}<strong>[Kendala: ${analysis.issues.map(x => x.text).join('; ')}]</strong>` : '';
+                    const saranNote = analysis.suggestions.length ? `<span class="pdf-saran"><strong>Saran:</strong> ${analysis.suggestions.join(' ')}</span>` : '';
                     const noteClass = analysis.overall === 'err' ? 'pdf-err' : (analysis.overall === 'warn' ? 'pdf-warn' : '');
 
-                    let row = `
+                    tbody.innerHTML += `
                         <tr>
-                            <td>${item.tanggal}</td>
-                            <td>${item.jam}</td>
+                            <td>${item.tanggal}</td><td>${item.jam}</td>
                             <td class="${cellClassWithGroup(analysis.tempStatus, '')}">${item.suhuRuangan}</td>
-                            <td>${item.bebanR}</td>
-                            <td>${item.bebanS}</td>
-                            <td>${item.bebanT}</td>
+                            <td>${item.bebanR}</td><td>${item.bebanS}</td><td>${item.bebanT}</td>
                             <td class="${cellClassWithGroup(analysis.v1CellStatus.nr, 'col-v1')}">${item.voltNR}</td>
                             <td class="${cellClassWithGroup(analysis.v1CellStatus.ns, 'col-v1')}">${item.voltNS}</td>
                             <td class="${cellClassWithGroup(analysis.v1CellStatus.nt, 'col-v1')}">${item.voltNT}</td>
                             <td class="${cellClassWithGroup(analysis.v3CellStatus.rs, 'col-v3')}">${item.voltRS}</td>
                             <td class="${cellClassWithGroup(analysis.v3CellStatus.st, 'col-v3')}">${item.voltST}</td>
                             <td class="${cellClassWithGroup(analysis.v3CellStatus.rt, 'col-v3')}">${item.voltRT}</td>
-                            <td class="td-left ${noteClass}">${kendalaTeks}</td>
+                            <td class="td-left ${noteClass}">${baseNote}${anomalyNote}${saranNote}</td>
                             <td>${imgTag}</td>
                         </tr>
                     `;
-                    tbody.innerHTML += row;
                 });
             } else {
-                let row = `
+                tbody.innerHTML += `
                     <tr>
-                        <td>${dateStr}</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td class="col-v1"></td>
-                        <td class="col-v1"></td>
-                        <td class="col-v1"></td>
-                        <td class="col-v3"></td>
-                        <td class="col-v3"></td>
-                        <td class="col-v3"></td>
-                        <td></td>
-                        <td></td>
+                        <td>${dateStr}</td><td></td><td></td><td></td><td></td><td></td>
+                        <td class="col-v1"></td><td class="col-v1"></td><td class="col-v1"></td>
+                        <td class="col-v3"></td><td class="col-v3"></td><td class="col-v3"></td>
+                        <td></td><td></td>
                     </tr>
                 `;
-                tbody.innerHTML += row;
             }
         }
-
         window.print();
     }
+
+    const GS_SOURCE_CODE = `const HEADERS = [
+  'Tanggal', 'Jam', 'Suhu Ruangan (°C)',
+  'Beban R (A)', 'Beban S (A)', 'Beban T (A)',
+  'Volt N-R (V)', 'Volt N-S (V)', 'Volt N-T (V)',
+  'Volt R-S (V)', 'Volt S-T (V)', 'Volt R-T (V)',
+  'Keterangan', 'Foto'
+];
+
+const BULAN_ID = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+];
+
+function resolveSheetName_(dateStr, createIfMissing) {
+  const parts = String(dateStr || '').split('-');
+  const year = Number(parts[0]) || new Date().getFullYear();
+  const month = Number(parts[1]) || (new Date().getMonth() + 1);
+
+  if (year <= 2026) return 'Data2026';
+
+  const sheetName = BULAN_ID[Math.max(0, Math.min(11, month - 1))] + String(year).slice(-2);
+  if (createIfMissing) {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sh = ss.getSheetByName(sheetName);
+    if (!sh) {
+      sh = ss.insertSheet(sheetName);
+      sh.appendRow(HEADERS);
+    }
+  }
+  return sheetName;
+}
+
+function getTargetSheetsForRead_(ss) {
+  const sheets = [];
+  const data2026 = ss.getSheetByName('Data2026');
+  if (data2026) sheets.push(data2026);
+
+  ss.getSheets().forEach(sh => {
+    const name = sh.getName();
+    if (name === 'Data2026') return;
+    if (/^(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\\d{2}$/i.test(name)) {
+      sheets.push(sh);
+    }
+  });
+  return sheets;
+}
+
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheets = getTargetSheetsForRead_(ss);
+  const result = [];
+
+  sheets.forEach(sh => {
+    const lastRow = sh.getLastRow();
+    if (lastRow < 2) return;
+    const values = sh.getRange(2, 1, lastRow - 1, 14).getValues();
+    values.forEach((row, i) => {
+      const tgl = formatDateCell_(row[0]);
+      if (!tgl) return;
+      result.push({
+        _sheet: sh.getName(),
+        _row: i + 2,
+        tanggal: tgl,
+        jam: formatTimeCell_(row[1]),
+        suhuRuangan: row[2],
+        bebanR: row[3], bebanS: row[4], bebanT: row[5],
+        voltNR: row[6], voltNS: row[7], voltNT: row[8],
+        voltRS: row[9], voltST: row[10], voltRT: row[11],
+        keterangan: row[12] || '',
+        foto: row[13] || ''
+      });
+    });
+  });
+
+  return ContentService
+    .createTextOutput(JSON.stringify(result))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const action = data.action || 'create';
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let status = 'ok';
+    let updatedRow = -1;
+
+    if (action === 'create') {
+      const sheetName = resolveSheetName_(data.tanggal, true);
+      const sh = ss.getSheetByName(sheetName);
+      sh.appendRow(buildRowValues_(data));
+    } else if (action === 'update') {
+      const oldSheetName = data.targetSheet || resolveSheetName_(data.originalTanggal || data.tanggal, false);
+      const sh = ss.getSheetByName(oldSheetName);
+      const rowNum = findRowIndex_(sh, data);
+      if (sh && rowNum > 1) {
+        const newSheetName = resolveSheetName_(data.tanggal, true);
+        const rowValues = buildRowValues_(data);
+        if (newSheetName === oldSheetName) {
+          const range = sh.getRange(rowNum, 1, 1, 14);
+          range.setNumberFormat('@');
+          range.setValues([rowValues]);
+          updatedRow = rowNum;
+        } else {
+          const destSh = ss.getSheetByName(newSheetName);
+          destSh.appendRow(rowValues);
+          sh.deleteRow(rowNum);
+          updatedRow = destSh.getLastRow();
+        }
+      } else {
+        status = 'not_found';
+      }
+    } else if (action === 'delete') {
+      const sheetName = data.targetSheet || resolveSheetName_(data.tanggal, false);
+      const sh = ss.getSheetByName(sheetName);
+      const rowNum = findRowIndex_(sh, data);
+      if (sh && rowNum > 1) {
+        sh.deleteRow(rowNum);
+        updatedRow = rowNum;
+      } else {
+        status = 'not_found';
+      }
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: status, row: updatedRow }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function buildRowValues_(data) {
+  return [
+    String(data.tanggal || ''),
+    String(data.jam || ''),
+    data.suhuRuangan,
+    data.bebanR, data.bebanS, data.bebanT,
+    data.voltNR, data.voltNS, data.voltNT,
+    data.voltRS, data.voltST, data.voltRT,
+    data.keterangan || '',
+    data.foto || ''
+  ];
+}
+
+function findRowIndex_(sh, data) {
+  if (!sh) return -1;
+  const lastRow = sh.getLastRow();
+  if (lastRow < 2) return -1;
+
+  const targetTgl = String(data.originalTanggal || data.tanggal || '').slice(0, 10);
+  const targetJam = normalizeTime_(data.originalJam || data.jam || '');
+  const rows = sh.getRange(2, 1, lastRow - 1, 2).getValues();
+
+  for (let i = 0; i < rows.length; i++) {
+    const rowTgl = formatDateCell_(rows[i][0]);
+    const rowJam = normalizeTime_(formatTimeCell_(rows[i][1]));
+    if (rowTgl === targetTgl && rowJam === targetJam) {
+      return i + 2;
+    }
+  }
+
+  const candidate = Number(data.targetRow);
+  if (candidate >= 2 && candidate <= lastRow) {
+    const rowTgl = formatDateCell_(rows[candidate - 2][0]);
+    if (!targetTgl || rowTgl === targetTgl) return candidate;
+  }
+
+  return -1;
+}
+
+function normalizeTime_(val) {
+  const s = String(val || '').trim();
+  const match = s.match(/^(\d{1,2}):(\d{2})/);
+  if (!match) return s;
+  return \`\${String(Number(match[1])).padStart(2, '0')}:\${match[2]}\`;
+}
+
+function formatDateCell_(val) {
+  if (!val) return '';
+  if (Object.prototype.toString.call(val) === '[object Date]') {
+    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  }
+  return String(val).slice(0, 10);
+}
+
+function formatTimeCell_(val) {
+  if (!val) return '';
+  if (Object.prototype.toString.call(val) === '[object Date]') {
+    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'HH:mm');
+  }
+  return String(val).slice(0, 5);
+}`;
 
     window.onload = loadDataFromServer;
 </script>
